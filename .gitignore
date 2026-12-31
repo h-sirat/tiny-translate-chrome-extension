@@ -1,0 +1,26 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependencies (dev tools only; the extension itself has none)
+node_modules/
+
+# Logs, temp and local secrets
+*.log
+*.tmp
+.env
+.env.*
+dist/

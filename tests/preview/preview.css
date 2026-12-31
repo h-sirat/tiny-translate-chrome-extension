@@ -1,0 +1,163 @@
+/*
+ * TinyTranslate — preview chrome styles (DEV ONLY, not part of the extension).
+ * Styles the dark "preview" toolbar and the popup framing card.
+ */
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../../fonts/Vazirmatn-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../../fonts/Vazirmatn-Medium.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../../fonts/Vazirmatn-SemiBold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Vazirmatn";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../../fonts/Vazirmatn-Bold.woff2") format("woff2");
+}
+
+/* ---- Preview toolbar (never part of the product UI) ---- */
+.tt-preview-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2147483000;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  padding: 7px 14px;
+  background: #0f172a;
+  color: #e2e8f0;
+  font-family: "Vazirmatn", Tahoma, "Segoe UI", sans-serif;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: right;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.28);
+  direction: rtl;
+}
+.tt-preview-badge {
+  flex: none;
+  background: #fbbf24;
+  color: #1c1917;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tt-preview-hint {
+  color: #94a3b8;
+  font-size: 11.5px;
+}
+.tt-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+.tt-preview-btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  padding: 3px 11px;
+  border-radius: 9px;
+  white-space: nowrap;
+  line-height: 1.7;
+  transition: background 0.12s ease;
+}
+.tt-preview-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+.tt-preview-btn:active {
+  transform: translateY(1px);
+}
+.tt-preview-btn.is-primary {
+  background: #2563eb;
+  border-color: #60a5fa;
+  font-weight: 600;
+}
+.tt-preview-btn.is-primary:hover {
+  background: #1d4ed8;
+}
+.tt-preview-links {
+  margin-inline-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  align-items: center;
+}
+.tt-preview-links a {
+  color: #93c5fd;
+  text-decoration: none;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.tt-preview-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---- Popup preview: show the 428px popup as a floating card on a backdrop ---- */
+body.tt-preview-popup {
+  width: auto !important;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 0 34px;
+  background:
+    radial-gradient(720px 320px at 50% -40px, #dbe5f7, transparent 72%),
+    #e9eef6;
+}
+body.tt-preview-popup .app {
+  margin: 22px auto 0;
+  border-radius: 22px;
+  box-shadow:
+    0 26px 70px rgba(15, 23, 42, 0.22),
+    0 3px 10px rgba(15, 23, 42, 0.08);
+  outline: 1px solid rgba(15, 23, 42, 0.08);
+}
+@media (max-width: 460px) {
+  body.tt-preview-popup {
+    padding-bottom: 16px;
+  }
+  body.tt-preview-popup .app {
+    margin-top: 12px;
+    border-radius: 0;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  body.tt-preview-popup {
+    background:
+      radial-gradient(720px 320px at 50% -40px, #1c2740, transparent 72%),
+      #0b0f17;
+  }
+  body.tt-preview-popup .app {
+    outline-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+  }
+}
+
+/* ---- Options preview ---- */
+body.tt-preview-options {
+  padding-bottom: 18px;
+}
+
+/* ---- Page previews ---- */
+body.tt-preview-page {
+  /* The preview bar is in normal flow above the fixture page. */
+  --tt-preview-bar-space: 0px;
+}

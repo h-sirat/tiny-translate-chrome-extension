@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Engine pool + offscreen bridge test</title>
+  <style>
+    body { font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; padding: 20px; }
+    pre { white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Engine pool + offscreen bridge test</h1>
+  <pre id="results">RUNNING</pre>
+
+  <script>
+    // Minimal chrome.runtime mock so offscreen.js can load in a normal page.
+    window.__offscreenListeners = [];
+    window.chrome = {
+      runtime: {
+        getURL: (p) => new URL('../' + p, location.href).href,
+        onMessage: {
+          addListener(fn) {
+            window.__offscreenListeners.push(fn);
+          },
+        },
+      },
+    };
+  </script>
+  <script src="../shared/common.js"></script>
+  <script src="../shared/engine-pool.js"></script>
+  <script src="../offscreen/offscreen.js"></script>
+  <script>
+    (async () => {
+      const lines = [];
+      const check = (name, cond, detail) => {
+        lines.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' :: ' + JSON.stringify(detail)));
+      };
+      const out = document.getElementById('results');
+      const flush = () => {
+        const passed = lines.filter((l) => l.startsWith('PASS')).length;
+        out.textContent = lines.join('\n') + '\nDONE ' + passed + '/' + lines.length;
+      };
+
+      const callOffscreen = (msg) =>
+        new Promise((resolve) => {
+          let settled = false;
+          const done = (res) => {
+            if (settled) return;
+            settled = true;
+            resolve(res);
+          };
+          for (const fn of window.__offscreenListeners) {
+            fn(Object.assign({ target: 'offscreen' }, msg), {}, done);
+          }
+          setTimeout(() => done(undefined), 60000);
+        });
+
+      try {
+        const poolSize = TT.enginePoolSize();
+        check('pool size is between 1 and 4', poolSize >= 1 && poolSize <= 4, poolSize);
+
+        const s0 = await callOffscreen({ type: 'status' });
+        check('no worker is created before the first request', s0.ok && s0.workers === 0 && s0.queued === 0, s0);
+
+        const warm = await callOffscreen({ type: 'warmup' });
+        check('warmup succeeds via the pool', warm.ok && !!warm.wasm, warm);
+        const s1 = await callOffscreen({ type: 'status' });
+        check('warmup only creates the first worker', s1.ok && s1.workers === 1, s1);
+
+        // Four long-ish translations launched at once must overlap on workers.
+        const texts = [
+          'Offline translation keeps your data private and works without an internet connection.',
+          'Click the button below to install the extension and start translating pages instantly.',
+          'This paragraph has enough English text for translation and should stay clear of the image.',
+          'Building the future with artificial intelligence is a practical goal for everyday tools.',
+        ];
+        let maxBusy = 0;
+        let maxWorkers = 0;
+        let maxQueued = 0;
+        let polling = true;
+        const poller = (async () => {
+          while (polling) {
+            const st = await callOffscreen({ type: 'status' });
+            if (st && st.ok) {
+              maxBusy = Math.max(maxBusy, st.busy || 0);
+              maxWorkers = Math.max(maxWorkers, st.workers || 0);
+              maxQueued = Math.max(maxQueued, st.queued || 0);
+            }
+            await new Promise((r) => setTimeout(r, 5));
+          }
+        })();
+        const t0 = performance.now();
+        const results = await Promise.all(
+          texts.map((text) =>
+            callOffscreen({ type: 'translate', text, src: 'en', tgt: 'fa', opts: { isHtml: true, beam: 1, ctrl: 0 } })
+          )
+        );
+        const elapsed = performance.now() - t0;
+        polling = false;
+        await poller;
+
+        check(
+          'concurrent translations all succeed',
+          results.length === 4 && results.every((r) => r && r.ok && /[\u0600-\u06FF]/.test(r.text)),
+          results
+        );
+        check('translations stay distinct', new Set(results.map((r) => r.text)).size === 4, results.map((r) => r.text));
+        check('pool never exceeds its size', maxWorkers <= poolSize && maxWorkers >= 1, { maxWorkers, poolSize });
+        if (poolSize >= 2) {
+          check('concurrent requests use several workers at once', maxWorkers >= 2 && maxBusy >= 2, {
+            maxWorkers,
+            maxBusy,
+            elapsed,
+          });
+        } else {
+          check('single-worker pool runs requests one at a time', maxBusy === 1, { maxWorkers, maxBusy, elapsed });
+        }
+
+        // More requests than workers: extras wait in the queue and still finish.
+        const words = ['Home', 'About', 'Contact', 'Login', 'Sign up', 'Pricing', 'Docs', 'Support'];
+        let peakQueue = 0;
+        let poll2 = true;
+        const qpoller = (async () => {
+          while (poll2) {
+            const st = await callOffscreen({ type: 'status' });
+            if (st && st.ok) peakQueue = Math.max(peakQueue, st.queued || 0);
+            await new Promise((r) => setTimeout(r, 5));
+          }
+        })();
+        const wordResults = await Promise.all(
+          words.map((text) =>
+            callOffscreen({ type: 'translate', text, src: 'en', tgt: 'fa', opts: { isHtml: true, beam: 1, ctrl: 0 } })
+          )
+        );
+        poll2 = false;
+        await qpoller;
+        check(
+          'queued requests all finish with translations',
+          wordResults.every((r) => r && r.ok && /[\u0600-\u06FF]/.test(r.text)),
+          wordResults
+        );
+        if (poolSize >= 2) {
+          check('excess requests are queued instead of spawning extra workers', peakQueue > 0 && maxWorkers <= poolSize, {
+            peakQueue,
+            maxWorkers,
+            poolSize,
+          });
+        }
+        const s2 = await callOffscreen({ type: 'status' });
+        check('pool is idle after all requests', s2.ok && s2.busy === 0 && s2.queued === 0, s2);
+
+        // Invalid requests are rejected cleanly and the pool keeps working.
+        const empty = await callOffscreen({ type: 'translate', text: '   ', src: 'en', tgt: 'fa' });
+        const same = await callOffscreen({ type: 'translate', text: 'Hello', src: 'en', tgt: 'en' });
+        const huge = await callOffscreen({ type: 'translate', text: 'a'.repeat(20001), src: 'en', tgt: 'fa' });
+        const unknown = await callOffscreen({ type: 'bogus' });
+        check('empty text is rejected', empty && empty.ok === false && typeof empty.error === 'string', empty);
+        check('same source/target is rejected', same && same.ok === false, same);
+        check('over-long text is rejected', huge && huge.ok === false, huge);
+        check('unknown request is rejected', unknown && unknown.ok === false, unknown);
+        const afterBad = await callOffscreen({ type: 'translate', text: 'Hello world.', src: 'en', tgt: 'fa' });
+        check('pool still works after rejected requests', afterBad && afterBad.ok && /[\u0600-\u06FF]/.test(afterBad.text), afterBad);
+      } catch (err) {
+        lines.push('FAIL exception :: ' + String((err && err.stack) || err));
+      }
+      flush();
+    })();
+  </script>
+</body>
+</html>

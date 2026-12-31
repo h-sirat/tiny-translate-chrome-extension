@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <title>TinyTranslate — layout mirror test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.5 sans-serif; }
+    #fixture { width: 600px; }
+    #card {
+      margin-left: 40px;
+      margin-right: 0;
+      padding-left: 0;
+      padding-right: 24px;
+      border-left: 3px solid rgb(10, 20, 30);
+      border-right: 0 solid rgb(10, 20, 30);
+      border-top-left-radius: 12px;
+      border-top-right-radius: 0;
+      text-align: left;
+    }
+    #floaty { float: right; margin-left: 18px; margin-right: 0; width: 100px; height: 40px; }
+    #logical { padding-inline-start: 30px; padding-inline-end: 4px; margin-inline-start: 6px; margin-inline-end: 10px; }
+    #absolute-wrap { position: relative; padding-right: 220px; padding-left: 0; width: 600px; }
+    #absolute-img { position: absolute; right: 0; left: auto; top: 0; width: 200px; height: 80px; }
+    #island { direction: ltr; margin-left: 30px; margin-right: 0; }
+    #orig-rtl { direction: rtl; margin-left: 14px; margin-right: 0; }
+    #inline-saved { margin-left: 12px !important; padding: 3px 9px 3px 5px; }
+    #centered { position: fixed; left: 50%; top: 10px; width: 200px; height: 30px; transform: translateX(-50%); }
+    #edge { position: absolute; right: 10px; top: 0; width: 20px; height: 20px; }
+    #logical-orig-rtl { direction: rtl; padding-inline-start: 25px; padding-inline-end: 2px; }
+    #fa-element { margin-right: 20px; margin-left: 0; padding-inline-start: 30px; padding-inline-end: 4px; float: right; }
+  </style>
+  <script src="../shared/layout-mirror.js"></script>
+</head>
+<body>
+  <div id="fixture">
+    <div id="card">Card text</div>
+    <div id="floaty">Floaty</div>
+    <div id="logical">Logical spacing</div>
+    <div id="absolute-wrap">
+      <div id="absolute-img">Image</div>
+      <p id="absolute-text">Article text that must stay clear of the positioned image on every side.</p>
+    </div>
+    <div id="island">Untranslated English island</div>
+    <div id="orig-rtl">Already RTL subtree</div>
+    <div id="inline-saved" style="margin-left: 12px !important; padding: 3px 9px 3px 5px;">Inline saved</div>
+    <div id="centered">Centered modal</div>
+    <div id="edge">Edge</div>
+    <div id="logical-orig-rtl">Logical RTL subtree</div>
+    <div id="fa-element">Persian element on an RTL page</div>
+  </div>
+  <pre id="results"></pre>
+  <script>
+    const out = [];
+    const check = (name, cond, detail) => out.push((cond ? 'PASS ' : 'FAIL ') + name + (cond ? '' : ' :: ' + detail));
+    const cs = (el, prop) => getComputedStyle(el).getPropertyValue(prop);
+    const html = document.documentElement;
+    const body = document.body;
+    const mirror = TTMirror.create(document);
+
+    const card = document.getElementById('card');
+    const floaty = document.getElementById('floaty');
+    const logical = document.getElementById('logical');
+    const wrap = document.getElementById('absolute-wrap');
+    const img = document.getElementById('absolute-img');
+    const text = document.getElementById('absolute-text');
+    const island = document.getElementById('island');
+    const origRtl = document.getElementById('orig-rtl');
+    const inlineSaved = document.getElementById('inline-saved');
+    const logicalOrigRtl = document.getElementById('logical-orig-rtl');
+
+    const savedBefore = {
+      card: card.getAttribute('style'),
+      floaty: floaty.getAttribute('style'),
+      logical: logical.getAttribute('style'),
+      wrap: wrap.getAttribute('style'),
+      img: img.getAttribute('style'),
+      island: island.getAttribute('style'),
+      origRtl: origRtl.getAttribute('style'),
+      inlineSaved: inlineSaved.getAttribute('style'),
+      logicalOrigRtl: logicalOrigRtl.getAttribute('style'),
+      faElement: document.getElementById('fa-element').getAttribute('style'),
+    };
+
+    // Original LTR geometry.
+    const origWrapPaddingLeft = parseFloat(cs(wrap, 'padding-left'));
+    const origWrapPaddingRight = parseFloat(cs(wrap, 'padding-right'));
+    const origImgRect = img.getBoundingClientRect();
+    const origTextRect = text.getBoundingClientRect();
+    check('ltr no overlap (sanity)', origTextRect.right <= origImgRect.left, JSON.stringify([origTextRect.right, origImgRect.left]));
+
+    // Snapshot before the direction flip.
+    mirror.capture();
+    html.setAttribute('dir', 'rtl');
+    body.setAttribute('dir', 'rtl');
+    mirror.flush();
+
+    // 1) Physical spacing / borders / radius / float / text-align mirrored.
+    check('card margin-left swapped', cs(card, 'margin-left') === '0px', cs(card, 'margin-left'));
+    check('card margin-right swapped', cs(card, 'margin-right') === '40px', cs(card, 'margin-right'));
+    check('card padding-right swapped', cs(card, 'padding-right') === '0px', cs(card, 'padding-right'));
+    check('card padding-left swapped', cs(card, 'padding-left') === '24px', cs(card, 'padding-left'));
+    check('card border-left swapped', cs(card, 'border-left-width') === '0px', cs(card, 'border-left-width'));
+    check('card border-right swapped', cs(card, 'border-right-width') === '3px', cs(card, 'border-right-width'));
+    check('card radius swapped', cs(card, 'border-top-right-radius') === '12px' && cs(card, 'border-top-left-radius') === '0px',
+      cs(card, 'border-top-left-radius') + '/' + cs(card, 'border-top-right-radius'));
+    check('card text-align swapped', cs(card, 'text-align') === 'right', cs(card, 'text-align'));
+    check('float swapped', cs(floaty, 'float') === 'left', cs(floaty, 'float'));
+    check('float margin swapped', cs(floaty, 'margin-left') === '0px' && cs(floaty, 'margin-right') === '18px',
+      cs(floaty, 'margin-left') + '/' + cs(floaty, 'margin-right'));
+
+    // 2) Logical properties resolve to the mirrored physical side (no double flip).
+    check('logical padding mirror', cs(logical, 'padding-left') === '4px' && cs(logical, 'padding-right') === '30px',
+      cs(logical, 'padding-left') + '/' + cs(logical, 'padding-right'));
+    check('logical margin mirror', cs(logical, 'margin-left') === '10px' && cs(logical, 'margin-right') === '6px',
+      cs(logical, 'margin-left') + '/' + cs(logical, 'margin-right'));
+
+    // 3) Positioned image + reserved text padding mirror together: still no overlap.
+    const wrapRect = wrap.getBoundingClientRect();
+    const imgRect = img.getBoundingClientRect();
+    const textRect = text.getBoundingClientRect();
+    check('image moved to left edge of wrapper', Math.abs(imgRect.left - wrapRect.left) < 1, JSON.stringify([imgRect.left, wrapRect.left]));
+    check('text reserved space moved to left',
+      parseFloat(cs(wrap, 'padding-left')) === origWrapPaddingRight && parseFloat(cs(wrap, 'padding-right')) === origWrapPaddingLeft,
+      cs(wrap, 'padding-left') + '/' + cs(wrap, 'padding-right'));
+    check('rtl no overlap', textRect.left >= imgRect.right, JSON.stringify([textRect.left, imgRect.right]));
+
+    // 4) Elements keeping their original direction are untouched.
+    check('ltr island untouched', island.getAttribute('style') === savedBefore.island, String(island.getAttribute('style')));
+    check('ltr island keeps margin-left', cs(island, 'margin-left') === '30px', cs(island, 'margin-left'));
+    check('original rtl subtree untouched', origRtl.getAttribute('style') === savedBefore.origRtl, String(origRtl.getAttribute('style')));
+
+    // 5) Inline !important values are mirrored too (and restored in step 7).
+    check('inline !important mirrored',
+      cs(inlineSaved, 'margin-left') === '0px' && cs(inlineSaved, 'margin-right') === '12px' &&
+      cs(inlineSaved, 'padding-left') === '9px' && cs(inlineSaved, 'padding-right') === '5px',
+      String(inlineSaved.getAttribute('style')));
+
+    // 5b) Transformed (centered) elements keep their offsets; plain positioned ones mirror.
+    const centered = document.getElementById('centered');
+    const cRect = centered.getBoundingClientRect();
+    check('translateX-centered element stays centered', Math.abs(cRect.left + cRect.width / 2 - window.innerWidth / 2) < 1.5,
+      JSON.stringify([cRect.left, cRect.width, window.innerWidth]));
+    check('centered element untouched inline', centered.getAttribute('style') === null, String(centered.getAttribute('style')));
+    const edge = document.getElementById('edge');
+    const edgeRect = edge.getBoundingClientRect();
+    check('edge offset mirrored', Math.abs(edgeRect.left - 10) <= 1 && cs(edge, 'left') === '10px',
+      cs(edge, 'left') + '/' + cs(edge, 'right') + ' rect=' + JSON.stringify([edgeRect.left]));
+
+    // 6) RTL -> LTR translation mirrors the same way (Persian page -> English).
+    mirror.restore();
+    const faElement = document.getElementById('fa-element');
+    const mirror2 = TTMirror.create(document);
+    check('rtl logical before flip', cs(faElement, 'padding-right') === '30px' && cs(faElement, 'padding-left') === '4px',
+      cs(faElement, 'padding-left') + '/' + cs(faElement, 'padding-right'));
+    mirror2.capture();
+    html.setAttribute('dir', 'ltr');
+    body.setAttribute('dir', 'ltr');
+    mirror2.flush();
+    check('rtl->ltr logical padding mirrored', cs(faElement, 'padding-left') === '30px' && cs(faElement, 'padding-right') === '4px',
+      cs(faElement, 'padding-left') + '/' + cs(faElement, 'padding-right'));
+    check('rtl->ltr margin mirrored', cs(faElement, 'margin-left') === '20px' && cs(faElement, 'margin-right') === '0px',
+      cs(faElement, 'margin-left') + '/' + cs(faElement, 'margin-right'));
+    check('rtl->ltr float mirrored', cs(faElement, 'float') === 'left', cs(faElement, 'float'));
+    check('fixed direction element untouched', cs(logicalOrigRtl, 'padding-right') === '25px', cs(logicalOrigRtl, 'padding-right'));
+
+    // 7) restore() puts everything back.
+    mirror2.restore();
+    for (const [name, el] of Object.entries({ card, floaty, logical, wrap, img, island, origRtl, inlineSaved, logicalOrigRtl, faElement })) {
+      if (name === 'inlineSaved') {
+        check('restore ' + name,
+          cs(el, 'margin-left') === '12px' && cs(el, 'margin-right') === '0px' && cs(el, 'padding-left') === '5px' &&
+          cs(el, 'padding-right') === '9px' && el.style.getPropertyPriority('margin-left') === 'important',
+          String(el.getAttribute('style')));
+        continue;
+      }
+      check('restore ' + name, el.getAttribute('style') === savedBefore[name], String(el.getAttribute('style')));
+    }
+
+    document.getElementById('results').textContent = out.join('\n');
+  </script>
+</body>
+</html>

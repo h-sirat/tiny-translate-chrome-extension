@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>تنظیمات TinyTranslate</title>
+  <link rel="icon" type="image/png" href="../icons/icon32.png">
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="../icons/icon128.png" alt="" width="52" height="52">
+        </span>
+        <div>
+          <h1>تنظیمات TinyTranslate</h1>
+          <p>مترجم آفلاین فارسی ↔ انگلیسی، ساخته‌شده روی مدل سبک TinyTranslate (متعلق به تلگرام) — حدود ۶۶ مگابایت</p>
+        </div>
+      </div>
+      <div class="hero-status">
+        <span class="engine-pill" id="enginePill" data-state="loading"><span class="dot"></span><span id="enginePillText">در حال آماده‌سازی موتور…</span></span>
+        <span class="saved-pill" id="savedPill" hidden>ذخیره شد</span>
+      </div>
+    </header>
+
+    <main class="grid">
+      <div class="col">
+        <section class="card">
+          <div class="card-head">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h8"/><path d="M17 7h3"/><circle cx="14.5" cy="7" r="2.2"/><path d="M4 12h3"/><path d="M12 12h8"/><circle cx="9.5" cy="12" r="2.2"/><path d="M4 17h10"/><path d="M19 17h1"/><circle cx="16.5" cy="17" r="2.2"/></svg>
+            </span>
+            <div>
+              <h2>ترجمه انتخاب متن</h2>
+              <p>وقتی متنی را در صفحه‌ها انتخاب می‌کنید چه اتفاقی بیفتد؟</p>
+            </div>
+          </div>
+
+          <label class="switch-row" for="instantSelection">
+            <span class="switch-text">
+              <strong>ترجمه فوری انتخاب</strong>
+              <small>به‌محض رها کردن انتخاب، متن به‌طور خودکار ترجمه و در کارت شناور نمایش داده می‌شود.</small>
+            </span>
+            <input type="checkbox" id="instantSelection" class="switch-input">
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+
+          <label class="switch-row" for="showTrigger">
+            <span class="switch-text">
+              <strong>نمایش دکمه‌های «ترجمه» و «خوانش» کنار متن</strong>
+              <small>اگر ترجمه فوری خاموش باشد، دو دکمه کوچک کنار متن انتخاب‌شده ظاهر می‌شود: «ترجمه» برای باز کردن کارت ترجمه و «خوانش» برای خواندن متن اصلی با صدا.</small>
+            </span>
+            <input type="checkbox" id="showTrigger" class="switch-input">
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+
+          <div class="shortcut-box" role="group" aria-label="میان‌برهای صفحه‌کلید">
+            <div class="shortcut-item">
+              <span class="shortcut-text">
+                <strong>ترجمه انتخاب فعلی</strong>
+                <small>متن انتخاب‌شده را در هر صفحه ترجمه می‌کند.</small>
+              </span>
+              <span id="shortcutKeys" class="shortcut-keys" dir="ltr" aria-live="polite"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>Y</kbd></span>
+            </div>
+            <div class="shortcut-item">
+              <span class="shortcut-text">
+                <strong>خوانش متن انتخاب‌شده</strong>
+                <small>متن انتخاب‌شده را با صدا می‌خواند.</small>
+              </span>
+              <span id="readShortcutKeys" class="shortcut-keys" dir="ltr" aria-live="polite"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>R</kbd></span>
+            </div>
+            <button id="shortcutSettingsBtn" class="shortcut-open" type="button" title="باز کردن chrome://extensions/shortcuts">
+              <span class="shortcut-open-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 10h.01"/><path d="M11 10h.01"/><path d="M15 10h.01"/><path d="M7 14h10"/></svg>
+              </span>
+              <span class="shortcut-open-text">
+                <strong>تغییر میان‌برها</strong>
+                <code dir="ltr">chrome://extensions/shortcuts</code>
+              </span>
+              <svg class="shortcut-open-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </button>
+          </div>
+          <div class="hint-strip soft">
+            <span>کلیک راست روی متن انتخاب‌شده ← <strong>TinyTranslate</strong> ← «ترجمه انتخاب» یا «خوانش متن انتخاب‌شده» همیشه در دسترس است.</span>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+            </span>
+            <div>
+              <h2>تنظیمات صدا (دکمه «خوانش»)</h2>
+              <p>این گزینه‌ها فقط روی <strong>صدای دکمه «خوانش»</strong> اثر می‌گذارند و روی متن ترجمه اثری ندارند</p>
+            </div>
+          </div>
+          <label class="switch-row" for="autoRead">
+            <span class="switch-text">
+              <strong>خوانش خودکار پس از ترجمه</strong>
+              <small>به‌محض نمایش ترجمه، متن ترجمه‌شده به‌صورت خودکار خوانده می‌شود و کلمهٔ در حال خواندن هایلایت می‌شود.</small>
+            </span>
+            <input type="checkbox" id="autoRead" class="switch-input">
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+          <div class="fields-grid">
+            <div class="field field-rate">
+              <div class="field-top">
+                <label for="faSpeechRate">سرعت خوانش متن فارسی</label>
+                <output id="faSpeechRateValue" for="faSpeechRate">۱٫۰×</output>
+              </div>
+              <input type="range" id="faSpeechRate" min="0.5" max="3" step="0.1" value="1" aria-label="سرعت خوانش متن فارسی">
+              <div class="range-ends"><span>آهسته ۰٫۵×</span><span>معمولی ۱×</span><span>سریع ۳×</span></div>
+            </div>
+            <div class="field field-rate">
+              <div class="field-top">
+                <label for="enSpeechRate">سرعت خوانش متن انگلیسی</label>
+                <output id="enSpeechRateValue" for="enSpeechRate">۱٫۰×</output>
+              </div>
+              <input type="range" id="enSpeechRate" min="0.5" max="3" step="0.1" value="1" aria-label="سرعت خوانش متن انگلیسی">
+              <div class="range-ends"><span>آهسته ۰٫۵×</span><span>معمولی ۱×</span><span>سریع ۳×</span></div>
+            </div>
+          </div>
+          <div class="fields-grid voices-grid">
+            <label class="field">
+              <span>صدای گویندهٔ فارسی</span>
+              <select id="faVoiceSelect" aria-label="صدای گویندهٔ فارسی"></select>
+            </label>
+            <label class="field">
+              <span>صدای گویندهٔ انگلیسی</span>
+              <select id="enVoiceSelect" aria-label="صدای گویندهٔ انگلیسی"></select>
+            </label>
+          </div>
+          <div class="mac-voice-tip" id="macVoiceTip" hidden>
+            <span class="mac-voice-tip-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg>
+            </span>
+            <div class="mac-voice-tip-body">
+              <div id="macVoiceTipInstalled" hidden>
+                <strong>پیشنهاد برای مک: صدای «داریوش» (Dariush)</strong>
+                <p>روی مک هستید؛ برای خوانش فارسی، صدای «داریوش» را انتخاب کنید.</p>
+                <p class="mac-voice-tip-status" id="macDariushSelected" hidden>صدای «داریوش» برای خوانش فارسی انتخاب شده است.</p>
+                <button id="macDariushBtn" class="btn btn-soft" type="button">انتخاب صدای «داریوش» برای فارسی</button>
+              </div>
+              <div id="macVoiceTipMissing" hidden>
+                <strong>پیشنهاد برای مک: صدای «داریوش» (Dariush) هنوز نصب نیست</strong>
+                <p>روی مک هستید؛ برای خوانش فارسی صدای «داریوش» توصیه می‌شود. برای نصب:</p>
+                <ol class="mac-voice-steps">
+                  <li><bdi dir="ltr">System Settings</bdi> (تنظیمات سیستم) ← <bdi dir="ltr">Accessibility</bdi> (دسترس‌پذیری) ← <bdi dir="ltr">Spoken Content</bdi> (محتوای صوتی؛ در نسخه‌های جدید: <bdi dir="ltr">Read &amp; Speak</bdi>)</li>
+                  <li>روی <bdi dir="ltr">System Voice</bdi> ← <bdi dir="ltr">Manage Voices…</bdi> کلیک کنید.</li>
+                  <li>در فهرست زبان‌ها <bdi dir="ltr">Persian</bdi> را باز کنید و کنار <bdi dir="ltr">Dariush</bdi> (داریوش) تیک بزنید تا دانلود شود.</li>
+                  <li>به این صفحه برگردید و «بررسی دوباره» را بزنید؛ اگر صدا ظاهر نشد، Chrome را یک‌بار ببندید و دوباره باز کنید.</li>
+                </ol>
+                <button id="macVoiceRefreshBtn" class="btn btn-soft" type="button">بررسی دوبارهٔ صداها</button>
+              </div>
+            </div>
+          </div>
+          <div class="ava-box" id="avaBox">
+            <div class="ava-info">
+              <strong>مدل صوتی tiny-ava v2 (چندصدایی، آفلاین)</strong>
+              <small id="avaStatus">در حال بررسی وضعیت مدل صوتی…</small>
+              <div class="ava-progress" id="avaProgress" hidden><span id="avaProgressBar"></span></div>
+            </div>
+            <div class="ava-actions">
+              <button id="avaDownloadBtn" class="btn btn-soft" type="button">دانلود مدل صوتی (حدود ۴۶ مگابایت)</button>
+              <button id="avaDeleteBtn" class="btn btn-soft is-danger" type="button" hidden>حذف مدل صوتی</button>
+            </div>
+          </div>
+          <div class="ava-box" id="cillaBox">
+            <div class="ava-info">
+              <strong>مدل صوتی Cilla Mini (فارسی، آفلاین)</strong>
+              <small id="cillaStatus">در حال بررسی وضعیت مدل صوتی Cilla Mini…</small>
+              <div class="ava-progress" id="cillaProgress" hidden><span id="cillaProgressBar"></span></div>
+            </div>
+            <div class="ava-actions">
+              <button id="cillaDownloadBtn" class="btn btn-soft" type="button">دانلود مدل صوتی (حدود ۱۰۸ مگابایت)</button>
+              <button id="cillaDeleteBtn" class="btn btn-soft is-danger" type="button" hidden>حذف مدل صوتی</button>
+            </div>
+          </div>
+          <p class="note">«سرعت خوانش متن فارسی» و «سرعت خوانش متن انگلیسی» سرعت پخش همهٔ متن‌های فارسی و انگلیسی را کنترل می‌کنند؛ چه متن مبدأ باشد، چه ترجمه یا متن انتخاب‌شده در صفحه. هر دو جدا از هم تنظیم می‌شوند.<br>برای هر زبان می‌توانید یکی از <strong>صداهای نصب‌شدهٔ سیستم</strong> را انتخاب کنید یا یکی از مدل‌های صوتی آفلاین را دانلود کنید: <strong>tiny-ava v2</strong> با سه صدای <strong>پریسا</strong> و <strong>مانا</strong> (فارسی زنانه) و <strong>مایا</strong> (انگلیسی آمریکایی زنانه) — و <strong>Cilla Mini</strong> فقط برای فارسی با سه صدای <strong>پریسا</strong> و <strong>زنانه ۱</strong> و <strong>مردانه ۲</strong>. هر دو مدل کاملاً آفلاین روی دستگاه اجرا می‌شوند و فقط با کلیک شما دانلود می‌شوند. مدل tiny-ava اثر Mehdi Allahyari / OncillaAI با مجوز CC BY 4.0 است. مدل Cilla Mini از <bdi dir="ltr">mehdi-hf/cilla-mini</bdi> با مجوز CC BY-NC 4.0 (فقط استفادهٔ غیرتجاری) است و با موتور Phonon اجرا می‌شود؛ واژه‌های انگلیسی داخل متن فارسی (مثل Google یا Claude) مانند مدل tiny-ava به خط فارسی برگردانده و خوانده می‌شوند. برای متن‌های کاملاً انگلیسی از tiny-ava (مایا) یا صدای سیستم استفاده کنید. سرعت خوانش در هر دو مدل بدون تغییر لحن صدا اعمال می‌شود.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg>
+            </span>
+            <div>
+              <h2>تنظیمات متن ترجمه (لحن و جنسیت)</h2>
+              <p>این گزینه‌ها فقط روی <strong>متن ترجمه‌شده</strong> اثر می‌گذارند، نه روی صدا</p>
+            </div>
+          </div>
+          <div class="fields-grid">
+            <label class="field">
+              <span>لحن متن ترجمه</span>
+              <select id="toneSelect">
+                <option value="auto">خودکار</option>
+                <option value="formal">رسمی</option>
+                <option value="informal">خودمانی</option>
+                <option value="plural">خطاب جمع</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>جنسیت گویندهٔ متن</span>
+              <select id="speakerSelect">
+                <option value="auto">خودکار</option>
+                <option value="female">زن</option>
+                <option value="male">مرد</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>جنسیت مخاطب متن</span>
+              <select id="listenerSelect">
+                <option value="auto">خودکار</option>
+                <option value="female">زن</option>
+                <option value="male">مرد</option>
+              </select>
+            </label>
+          </div>
+          <p class="note">مثلاً با لحن «رسمی»، عبارت «<bdi dir="ltr" lang="en">How are you?</bdi>» به‌صورت «حال شما چطور است؟» ترجمه می‌شود؛ با لحن «خودمانی» نتیجه نزدیک‌تر به «چطوری؟» خواهد بود. «جنسیت گویندهٔ متن» و «جنسیت مخاطب متن» به مدل می‌گویند متن از طرف چه کسی نوشته شده و به چه کسی خطاب شده است تا ترجمه با آن هماهنگ باشد. این گزینه‌ها را می‌توانید از دکمه لغزنده‌ها در پنجره اکستنشن هم تغییر دهید.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>
+            </span>
+            <div>
+              <h2>سابقه ترجمه‌ها</h2>
+              <p>ترجمه‌های اخیر فقط در حافظه همین مرورگر نگه داشته می‌شوند</p>
+            </div>
+          </div>
+          <label class="switch-row" for="saveHistory">
+            <span class="switch-text">
+              <strong>ذخیره آخرین ترجمه‌ها</strong>
+              <small>حداکثر ۳۰ ترجمه اخیر در پنجره اکستنشن قابل مشاهده خواهند بود. هیچ داده‌ای به اینترنت فرستاده نمی‌شود.</small>
+            </span>
+            <input type="checkbox" id="saveHistory" class="switch-input">
+            <span class="switch-ui" aria-hidden="true"></span>
+          </label>
+          <div class="row-actions">
+            <button id="clearHistoryBtn" class="btn btn-soft" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6.5 7 7.5 20h9L17.5 7"/></svg>
+              <span>پاک کردن سابقه</span>
+            </button>
+            <span class="row-hint" id="historyCountHint"></span>
+          </div>
+        </section>
+      </div>
+
+      <aside class="col side">
+        <section class="card privacy-card">
+          <div class="privacy-badge">
+            <span class="lock-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            </span>
+            <div>
+              <h2>۱۰۰٪ آفلاین و خصوصی</h2>
+              <p>هیچ متنی از دستگاه شما خارج نمی‌شود.</p>
+            </div>
+          </div>
+          <ul class="check-list">
+            <li>مدل‌های ترجمه TinyTranslate (متعلق به تلگرام) داخل خود اکستنشن قرار دارند؛ حجم کل مدل‌ها حدود ۶۶ مگابایت است (<code>core</code>، فارسی و انگلیسی) و از دیسک بارگذاری می‌شوند.</li>
+            <li>استنتاج با WebAssembly روی همین دستگاه انجام می‌شود؛ نیازی به سرور، API یا اینترنت نیست.</li>
+            <li>اکستنشن برای ترجمه هیچ درخواست شبکه‌ای ندارد و متن‌ها را نه در حافظه ابری و نه در تحلیل‌ها ذخیره نمی‌کند. مدل‌های صوتی اختیاری (tiny-ava v2 و Cilla Mini) فقط زمانی که خودتان دکمهٔ دانلود را بزنید از اینترنت دریافت و در حافظهٔ همین مرورگر نگه‌داری می‌شوند؛ متن شما هرگز ارسال نمی‌شود.</li>
+            <li>فقط زبان‌های فارسی و انگلیسی پشتیبانی می‌شوند و جهت ترجمه به‌صورت خودکار تشخیص داده می‌شود.</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <div class="card-head compact">
+            <span class="card-icon">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2Z"/></svg>
+            </span>
+            <div>
+              <h2>درباره TinyTranslate</h2>
+              <p>نسخه ۱٫۰٫۰</p>
+            </div>
+          </div>
+          <p class="about-text">
+            این اکستنشن با الهام از افزونه ترجمه گوگل ساخته شده اما ترجمه را کاملاً روی دستگاه شما و با مدل متن‌باز
+            <a href="https://github.com/dkaraush/tinytranslate" target="_blank" rel="noopener noreferrer">TinyTranslate</a>
+            (متعلق به تلگرام) انجام می‌دهد. این مدل سبک در مجموع حدود ۶۶ مگابایت حجم دارد (هسته ۲۷ مگابایت + بسته‌های زبان فارسی و انگلیسی) و همین حجم کم، ترجمه آفلاین را روی هر دستگاهی ممکن می‌کند. نمایش متن‌های ترکیبی فارسی و انگلیسی با جهت‌دهی صریح <code>&lt;bdi&gt;</code> و فونت
+            <a href="https://github.com/rastikerdar/vazirmatn" target="_blank" rel="noopener noreferrer">وزیرمتن</a>
+            بهینه شده است.
+          </p>
+          <div class="about-facts">
+            <span><strong>مدل:</strong> TinyTranslate (متعلق به تلگرام) — حدود ۶۶ مگابایت</span>
+            <span><strong>مجوز مدل و موتور:</strong> Apache 2.0</span>
+            <span><strong>فونت:</strong> Vazirmatn (OFL 1.1)</span>
+            <span><strong>موتور:</strong> WebAssembly، تک‌رشته‌ای و بدون شبکه</span>
+          </div>
+        </section>
+
+        <section class="card reset-card">
+          <div>
+            <h2>بازگردانی پیش‌فرض‌ها</h2>
+            <p>همه گزینه‌های این صفحه به حالت اولیه برمی‌گردند. سابقه ترجمه‌ها پاک نمی‌شود.</p>
+          </div>
+          <button id="resetBtn" class="btn btn-soft" type="button">بازنشانی تنظیمات</button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>ساخته‌شده برای فارسی‌زبان‌ها • بدون ارسال داده • با فونت وزیر</span>
+      <span class="footer-mark">TinyTranslate 1.0.0</span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="../shared/bidi.js"></script>
+  <script src="../shared/common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

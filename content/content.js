@@ -2607,7 +2607,7 @@ ${face(700, 'Vazirmatn-Bold.woff2')}
     try {
       switch (msg.type) {
         case 'ping':
-          sendResponse({ ok: true, version: '1.0.0' });
+          sendResponse({ ok: true, version: '1.0.1' });
           return false;
         case 'get-selection-text': {
           const hit = readShortcutSelection();

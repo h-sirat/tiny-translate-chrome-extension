@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img alt="Download latest release" src="https://img.shields.io/github/v/release/h-sirat/tiny-translate-chrome-extension?style=for-the-badge&amp;logo=github&amp;label=Download&amp;color=16a34a"></a>
-  <a href="../../releases/latest"><img alt="Total downloads" src="https://img.shields.io/github/downloads/h-sirat/tiny-translate-chrome-extension/total?style=for-the-badge&amp;logo=github&amp;color=16a34a"></a>
-  <a href="../../stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/h-sirat/tiny-translate-chrome-extension?style=for-the-badge&amp;logo=github&amp;color=f59e0b"></a>
+  <a href="https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest"><img alt="Download latest release" src="https://img.shields.io/github/v/release/h-sirat/tiny-translate-chrome-extension?style=for-the-badge&amp;logo=github&amp;label=Download&amp;color=16a34a&amp;cache=2"></a>
+  <a href="https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest"><img alt="Total downloads" src="https://img.shields.io/github/downloads/h-sirat/tiny-translate-chrome-extension/total?style=for-the-badge&amp;logo=github&amp;color=16a34a&amp;cache=2"></a>
+  <a href="https://github.com/h-sirat/tiny-translate-chrome-extension"><img alt="GitHub stars" src="https://img.shields.io/github/stars/h-sirat/tiny-translate-chrome-extension?style=for-the-badge&amp;logo=github&amp;color=f59e0b&amp;cache=2"></a>
 </p>
 
 <p align="center">
@@ -188,7 +188,7 @@
 
 **پیش‌نیاز:** Google Chrome نسخهٔ ۱۱۶ یا جدیدتر (یا مرورگرهای سازگار با Manifest V3 مثل Edge).
 
-**دانلود:** [آخرین نسخهٔ منتشرشده (فایل zip)](../../releases/latest) را از بخش Releases بگیرید.
+**دانلود:** [آخرین نسخهٔ منتشرشده (فایل zip)](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) را از بخش Releases بگیرید.
 
 1. اکستنشن را از حالت فشرده خارج کنید (پوشه‌ای که `manifest.json` در آن است).
 2. در کروم به آدرس `chrome://extensions` بروید.
@@ -511,7 +511,7 @@ The execution engine (WASM) is tiny compared to the models:
 
 **Requirements:** Google Chrome 116 or newer (or a Manifest V3-compatible browser such as Edge).
 
-**Download:** get the [latest release (zip file)](../../releases/latest) from the Releases section.
+**Download:** get the [latest release (zip file)](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) from the Releases section.
 
 1. Unzip the extension (the folder containing `manifest.json`).
 2. Open `chrome://extensions` in Chrome.

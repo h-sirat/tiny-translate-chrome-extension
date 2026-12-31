@@ -39,7 +39,7 @@
 > - 🪶 **مدل سبک ≈ ۶۶ مگابایت:** مدل **TinyTranslate (متعلق به تلگرام)** فقط ۶۶٫۴ MiB حجم دارد و در ۷ بستهٔ `.ttpack` داخل اکستنشن جا گرفته است.
 > - 🌐 **فارسی ↔ انگلیسی با نمایش درست:** فونت وزیرمتن، `<bdi>` برای واژه‌های انگلیسی داخل فارسی (و برعکس) و تراز دوطرفهٔ متن‌های فارسی.
 > - 📄 **ترجمهٔ کل صفحه:** با حفظ ساختار و لینک‌ها، آینه‌سازی فاصله‌ها در چیدمان راست‌به‌چپ و بازگردانی دقیق متن اصلی.
-> - 🔊 **خواندن با صدا:** با صداهای نصب‌شدهٔ سیستم یا مدل‌های صوتی اختیاری **tiny-ava v2** و **Cilla Mini**، همراه با هایلایت کلمهٔ در حال پخش.
+> - 🔊 **خواندن با صدا:** خوانش متن بدون نیاز به ترجمه (متن اصلی در پنجره یا متن انتخاب‌شده در صفحه) و خوانش ترجمه با صداهای نصب‌شدهٔ سیستم یا مدل‌های صوتی اختیاری **tiny-ava v2** و **Cilla Mini**، همراه با هایلایت کلمهٔ در حال پخش.
 
 ### 📸 تصاویر
 
@@ -49,6 +49,11 @@
   <img src="docs/screenshots/popup-dark.png" width="44%" alt="پنجرهٔ ترجمه در حالت تاریک — ترجمهٔ انگلیسی به فارسی">
 </p>
 <p align="center"><sub><b>پنجرهٔ ترجمه (Popup):</b> حالت روشن (فارسی ← انگلیسی) و حالت تاریک (انگلیسی ← فارسی)</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/popup-reading.png" width="44%" alt="خوانش ترجمه در پنجرهٔ ترجمه با هایلایت کلمهٔ در حال پخش و دکمهٔ توقف">
+</p>
+<p align="center"><sub><b>خوانش با صدای بلند:</b> کلمهٔ در حال پخش («interested») با افکت هاله هایلایت می‌شود و دکمهٔ «خوانش» به «توقف» تبدیل می‌شود</sub></p>
 
 <p align="center">
   <img src="docs/screenshots/popup-history.png" width="34%" alt="تاریخچهٔ ترجمه‌ها در پنجرهٔ ترجمه">
@@ -61,6 +66,11 @@
   <img src="docs/screenshots/selection-card.png" width="78%" alt="ترجمهٔ متن انتخاب‌شده روی یک صفحهٔ فارسی همراه با کارت ترجمه">
 </p>
 <p align="center"><sub><b>ترجمهٔ انتخاب متن:</b> کارت ترجمه روی صفحهٔ فارسی، با حفظ جهت‌دهی و فونت درست</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/selection-read.png" width="78%" alt="خوانش متن انتخاب‌شده روی صفحه بدون ترجمه، با هایلایت کلمهٔ در حال پخش و نوار توقف">
+</p>
+<p align="center"><sub><b>خوانش متن انتخاب‌شده بدون ترجمه:</b> صفحه به زبان اصلی خود می‌ماند؛ کلمهٔ در حال پخش روی خود صفحه هایلایت می‌شود و نوار «در حال خوانش…» با دکمهٔ «توقف» نمایش داده می‌شود</sub></p>
 
 <p align="center">
   <img src="docs/screenshots/page-translate-fa.png" width="48%" alt="نمونهٔ ترجمهٔ کل یک صفحهٔ فارسی به انگلیسی">
@@ -82,9 +92,10 @@
 - تشخیص خودکار زبان مبدأ؛ در صورت نیاز می‌توانید زبان مبدأ را دستی انتخاب کنید.
 - ترجمه با دکمهٔ «ترجمه» یا `Ctrl+Enter` / `Cmd+Enter`.
 - شمارندهٔ نویسه با ارقام فارسی (حداکثر ۵٬۰۰۰ نویسه).
-- دکمه‌های **کپی**، **شنیدن** (خواندن با صداهای نصب‌شدهٔ سیستم یا مدل‌های صوتی آفلاین tiny-ava v2 و Cilla Mini)، **پاک‌کردن** و **جابه‌جایی زبان‌ها**.
-- **نمایش کلمهٔ در حال پخش:** هنگام خواندن صوتی، کلمه‌ای که گوینده تلفظ می‌کند با افکت نورانی «هاله» (halo) مشخص می‌شود.
-- **خوانش خودکار پس از ترجمه:** با روشن‌کردن این گزینه، ترجمه بلافاصله پس از نمایش به‌صورت خودکار خوانده می‌شود و کلمهٔ در حال خواندن هایلایت می‌شود.
+- دکمه‌های **کپی**، **خوانش ترجمه** (با صداهای نصب‌شدهٔ سیستم یا مدل‌های صوتی آفلاین tiny-ava v2 و Cilla Mini)، **پاک‌کردن** و **جابه‌جایی زبان‌ها**.
+- **خوانش متن بدون نیاز به ترجمه:** دکمهٔ بلندگو کنار کادر «متن مبدأ» فقط متن موجود در کادر را با صدا می‌خواند و هیچ ترجمه‌ای انجام نمی‌دهد؛ برای خواندن متن انتخاب‌شده در صفحه هم دکمهٔ «خوانش» (یا `Alt+Shift+R`) متن اصلی را بدون ترجمه می‌خواند.
+- **هایلایت کلمهٔ در حال پخش:** هنگام خواندن صوتی، کلمه‌ای که گوینده تلفظ می‌کند با افکت نورانی «هاله» (halo) مشخص می‌شود؛ این هایلایت هم در خوانش ترجمه، هم در خوانش متن مبدأ و هم در خوانش متن انتخاب‌شده روی صفحه نمایش داده می‌شود.
+- **خوانش خودکار پس از ترجمه:** با روشن‌کردن این گزینه، ترجمه بلافاصله پس از نمایش به‌صورت خودکار خوانده می‌شود و کلمهٔ در حال خواندن با همان افکت هایلایت می‌شود.
 - **اسلایدرهای سرعت خواندن (۰٫۵× تا ۳×):** سرعت خواندن متن‌های **فارسی** و **انگلیسی** جدا از هم تنظیم می‌شود و روی همهٔ بخش‌های همان زبان (متن مبدأ، ترجمه و خواندن انتخاب در صفحه) اثر می‌گذارد.
 - نمایش خروجی با جهت‌دهی درست و `<bdi>` برای واژه‌های انگلیسی داخل فارسی (و برعکس)؛ متن‌های فارسی با **تراز دوطرفه (Justify)** نمایش داده می‌شوند.
 - **لحن و جنسیت متن** (`خودکار / رسمی / خودمانی / خطاب جمع` و گوینده/مخاطب زن یا مرد) که فقط روی متن ترجمه‌های بعدی اعمال می‌شود، نه روی صوت. مدل **TinyTranslate (متعلق به تلگرام)** از این نشانه‌ها برای انتخاب ضمیر و لحن مناسب استفاده می‌کند.
@@ -93,8 +104,8 @@
 
 #### ۲. ترجمهٔ متن انتخاب‌شده در صفحه‌ها
 
-- پس از انتخاب متن (drag یا Shift+کلیدهای جهت‌دار)، دو دکمهٔ کوچک کنار متن ظاهر می‌شود: **ترجمه** (باز کردن کارت ترجمه) و **خوانش** (خواندن متن اصلی انتخاب‌شده).
-- هنگام خواندن متن انتخاب‌شده، کلمهٔ در حال پخش در همان صفحهٔ اصلی هایلایت می‌شود و یک نوار کوچک با دکمهٔ **توقف** برای قطع پخش نمایش داده می‌شود.
+- پس از انتخاب متن (drag یا Shift+کلیدهای جهت‌دار)، دو دکمهٔ کوچک کنار متن ظاهر می‌شود: **ترجمه** (باز کردن کارت ترجمه) و **خوانش** (خواندن متن اصلی انتخاب‌شده با صدا، بدون ترجمه).
+- هنگام خواندن متن انتخاب‌شده، متن صفحه دست‌نخورده و ترجمه‌نشده می‌ماند؛ کلمهٔ در حال پخش در همان صفحه هایلایت می‌شود و یک نوار کوچک «در حال خوانش…» با دکمهٔ **توقف** برای قطع پخش نمایش داده می‌شود.
 - حالت **«ترجمهٔ فوری انتخاب»** (در تنظیمات): به‌محض انتخاب متن، ترجمه بدون نیاز به کلیک نمایش داده می‌شود.
 - کارت ترجمه شامل متن مبدأ، ترجمه، برچسب جهت (مثلاً «فارسی به انگلیسی»)، دکمه‌های کپی/خوانش (با نمایش کلمهٔ در حال پخش و افکت halo) و بستن (`Esc`) است و در مرزهای صفحه (viewport) جابه‌جا می‌شود تا بیرون کادر نماند.
 - میان‌بر صفحه‌کلید **`Alt+Shift+Y`** (در مک **`Option+Shift+Y`**) برای ترجمهٔ متن انتخاب‌شده و **`Alt+Shift+R`** (در مک **`Option+Shift+R`**) برای خواندن متن انتخاب‌شده (قابل تغییر در `chrome://extensions/shortcuts`).
@@ -129,7 +140,7 @@
 - ترجمهٔ فوری انتخاب (on/off)
 - نمایش دکمهٔ «ترجمه» کنار متن انتخاب‌شده (on/off)
 - تنظیمات متن ترجمه: لحن متن ترجمه، جنسیت گویندهٔ متن و جنسیت مخاطب متن
-- تنظیمات صوت (خواندن با دکمهٔ «شنیدن»): خوانش خودکار پس از ترجمه (on/off)، اسلایدر سرعت خواندن متن فارسی و اسلایدر سرعت خواندن متن انگلیسی (۰٫۵× تا ۳×، جدا از هم)
+- تنظیمات صوت (خواندن با دکمه‌های «خوانش»): خوانش خودکار پس از ترجمه (on/off)، اسلایدر سرعت خواندن متن فارسی و اسلایدر سرعت خواندن متن انگلیسی (۰٫۵× تا ۳×، جدا از هم)
 - توصیهٔ صدای فارسی در مک: اگر با مک وارد صفحهٔ تنظیمات شوید، صدای سیستمی **«داریوش» (Dariush)** پیشنهاد می‌شود (با دکمهٔ انتخاب سریع) و اگر نصب نباشد، راهنمای نصب آن نمایش داده می‌شود
 - انتخاب صدای گوینده برای هر زبان (فارسی و انگلیسی): از میان صداهای نصب‌شدهٔ سیستم یا صداهای مدل چندصدایی **tiny-ava v2** (پریسا، مانا و مایا) — مدل صوتی با یک دکمه از صفحهٔ تنظیمات (حدود ۴۶ مگابایت) دانلود و در Cache Storage ذخیره می‌شود و پس از آن کاملاً آفلاین اجرا می‌شود
 - مدل صوتی اختیاری **Cilla Mini** (فقط فارسی، حدود ۱۰۸ مگابایت) در کنار tiny-ava v2: سه صدای فارسی **پریسا**، **زنانه ۱** و **مردانه ۲**؛ با دکمهٔ جداگانه در صفحهٔ تنظیمات دانلود و در Cache Storage نگه‌داری می‌شود و پس از آن کاملاً آفلاین با موتور Phonon (WebAssembly) اجرا می‌شود. واژه‌های انگلیسی داخل متن فارسی (مثل Google یا Claude) در این مدل هم مانند tiny-ava به خط فارسی برگردانده و خوانده می‌شوند و سرعت خوانش بدون تغییر لحن صدا اعمال می‌شود؛ وزن‌های آن با مجوز غیرتجاری CC BY-NC 4.0 است
@@ -208,8 +219,9 @@ python3 -m http.server 8000
 | کار | روش |
 | --- | --- |
 | ترجمهٔ متن دلخواه | کلیک روی آیکون اکستنشن → تایپ/چسباندن متن → «ترجمه» یا `Ctrl+Enter` |
+| خواندن متن اصلی بدون ترجمه (در پنجره) | کلیک روی آیکون بلندگو کنار کادر «متن مبدأ» → متن داخل کادر با صدا خوانده می‌شود و کلمهٔ در حال پخش هایلایت می‌شود |
 | ترجمهٔ متن انتخاب‌شده | انتخاب متن → کلیک روی دکمهٔ شناور «ترجمه» کنار متن (یا `Alt+Shift+Y`؛ در مک `Option+Shift+Y`) |
-| خواندن متن انتخاب‌شده | انتخاب متن → کلیک روی دکمهٔ شناور «خوانش» کنار متن (یا `Alt+Shift+R`؛ در مک `Option+Shift+R`)؛ برای قطع پخش از دکمهٔ «توقف» استفاده کنید |
+| خواندن متن انتخاب‌شده (بدون ترجمه) | انتخاب متن → کلیک روی دکمهٔ شناور «خوانش» کنار متن (یا `Alt+Shift+R`؛ در مک `Option+Shift+R`)؛ برای قطع پخش از دکمهٔ «توقف» استفاده کنید |
 | ترجمهٔ فوری انتخاب | تنظیمات → «ترجمهٔ فوری انتخاب» را روشن کنید |
 | ترجمهٔ کل صفحه | منوی راست‌کلیک → TinyTranslate → ترجمه این صفحه به فارسی/انگلیسی، یا دکمهٔ «ترجمه صفحه» در پنجرهٔ ترجمه |
 | بازگردانی صفحه | دکمهٔ «نمایش متن اصلی» روی نوار پایین صفحه یا منوی راست‌کلیک → بازگردانی متن اصلی صفحه |
@@ -350,7 +362,7 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
 > - 🪶 **Small ≈ 66 MB model:** the **TinyTranslate model (owned by Telegram)** is only 66.4 MiB, shipped as 7 `.ttpack` bundles inside the extension.
 > - 🌐 **Persian ↔ English, rendered right:** Vazirmatn typography, `<bdi>` isolation for English words inside Persian (and vice versa), and justified Persian text.
 > - 📄 **Full-page translation:** keeps structure and links, mirrors physical spacing for RTL layouts, and restores the original page exactly.
-> - 🔊 **Read aloud:** use your system voices or the optional **tiny-ava v2** / **Cilla Mini** neural voices, with word-by-word highlighting while speaking.
+> - 🔊 **Read aloud:** read text without translating it (the source text in the popup or selected text on a page) and read translations aloud with system voices or the optional **tiny-ava v2** / **Cilla Mini** neural voices, with word-by-word highlighting while speaking.
 
 ### 📸 Screenshots
 
@@ -360,6 +372,11 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
   <img src="docs/screenshots/popup-dark.png" width="44%" alt="Translation popup in dark mode — English to Persian">
 </p>
 <p align="center"><sub><b>Popup:</b> light mode (Persian → English) and dark mode (English → Persian)</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/popup-reading.png" width="44%" alt="Reading a translation aloud in the popup with the spoken word highlighted and a Stop button">
+</p>
+<p align="center"><sub><b>Reading aloud:</b> the word being spoken (“interested”) glows with a halo and the “Read” button turns into “Stop”</sub></p>
 
 <p align="center">
   <img src="docs/screenshots/popup-history.png" width="34%" alt="Translation history in the popup">
@@ -372,6 +389,11 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
   <img src="docs/screenshots/selection-card.png" width="78%" alt="Selected-text translation card on a Persian page">
 </p>
 <p align="center"><sub><b>Selection translation:</b> the translation card on a Persian page, with correct directionality and font</sub></p>
+
+<p align="center">
+  <img src="docs/screenshots/selection-read.png" width="78%" alt="Reading selected text on a page without translating it, with the spoken word highlighted and a Stop bar">
+</p>
+<p align="center"><sub><b>Reading selected text without translating:</b> the page stays in its original language; the word being spoken is highlighted in place and a “Reading…” bar with a Stop button appears</sub></p>
 
 <p align="center">
   <img src="docs/screenshots/page-translate-fa.png" width="48%" alt="A Persian page translated into English">
@@ -393,9 +415,10 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
 - Automatic source-language detection, with manual override when needed.
 - Translate with the **Translate** button or `Ctrl+Enter` / `Cmd+Enter`.
 - Character counter (Persian digits, 5,000 characters max).
-- **Copy**, **Listen** (system voices or the offline tiny-ava v2 / Cilla Mini voice models), **Clear** and **Swap languages** buttons.
-- **Word highlighting:** while reading aloud, the word being spoken glows with a halo effect.
-- **Auto-read after translation:** when enabled, the translation is read aloud automatically as soon as it appears, with word highlighting.
+- **Copy**, **Read translation** (system voices or the offline tiny-ava v2 / Cilla Mini voice models), **Clear** and **Swap languages** buttons.
+- **Read text without translating:** the speaker button next to the source text box reads the text in the box aloud without translating anything; on pages, the **Read** button (or `Alt+Shift+R`) reads the selected original text aloud without translating it.
+- **Word highlighting while speaking:** the word being spoken glows with a halo effect — while reading the translation, the source text, or a selection on the page.
+- **Auto-read after translation:** when enabled, the translation is read aloud automatically as soon as it appears, with the same word highlighting.
 - **Reading-speed sliders (0.5×–3×):** **Persian** and **English** speeds are configured independently and apply to every passage in that language (source text, translation, and selection read-aloud).
 - Output is rendered with correct directionality and `<bdi>` for English words inside Persian (and vice versa); Persian text is **justified**.
 - **Tone & gender controls** (`auto / formal / informal / plural` and speaker/listener female or male) affect only the translated text, not speech. The **TinyTranslate model (owned by Telegram)** uses these cues to choose the right pronouns and register.
@@ -404,8 +427,8 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
 
 #### 2. Selected-text translation on any page
 
-- Select text (drag or Shift+arrow keys) and two small buttons appear next to it: **Translate** (opens the translation card) and **Read** (reads the selected original text aloud).
-- While reading a selection, the word being spoken is highlighted in place on the page, with a small bar and a **Stop** button.
+- Select text (drag or Shift+arrow keys) and two small buttons appear next to it: **Translate** (opens the translation card) and **Read** (reads the selected original text aloud, with no translation).
+- While reading a selection, the page stays untouched and untranslated; the word being spoken is highlighted in place and a small “Reading…” bar with a **Stop** button appears.
 - **Instant selection translation** (in Options): show the translation as soon as text is selected, with no click required.
 - The translation card shows the source text, the translation, a direction badge (e.g. “Persian to English”), copy/read buttons (with word highlighting and the halo effect) and a close button (`Esc`); it is clamped to the viewport so it never leaves the screen.
 - Keyboard shortcuts: **`Alt+Shift+Y`** (`Option+Shift+Y` on macOS) translates the selection, **`Alt+Shift+R`** (`Option+Shift+R` on macOS) reads it aloud — customizable at `chrome://extensions/shortcuts`.
@@ -440,7 +463,7 @@ Under the **TinyTranslate** submenu:
 - Instant selection translation (on/off)
 - Show the “Translate” button next to selected text (on/off)
 - Translation text settings: translation tone, text speaker gender and text listener gender
-- Speech settings (for the Listen buttons): auto-read after translation (on/off), Persian reading-speed slider and English reading-speed slider (0.5×–3×, independent)
+- Speech settings (for the Read buttons): auto-read after translation (on/off), Persian reading-speed slider and English reading-speed slider (0.5×–3×, independent)
 - Voice per language (Persian and English): system-installed voices or the multilingual **tiny-ava v2** voices (Parisa, Mana and Maya). The voice model is downloaded from the Options page with one button (~46 MB), stored in Cache Storage and then runs fully offline.
 - macOS Persian voice tip: when you open the Options page on a Mac, the system voice **“Dariush”** is recommended for Persian (with a one-click select button), and if it is not installed a short guide shows how to install it
 - Optional **Cilla Mini** voice model (Persian only, ~108 MB) alongside tiny-ava v2: three Persian voices, **Parisa**, **Female 1** and **Male 2**. It has its own download button on the Options page, is kept in Cache Storage, and then runs fully offline on the Phonon WebAssembly runtime. English words inside Persian text (such as Google or Claude) are transliterated into Persian script and read aloud, just like tiny-ava, and reading speed is applied without changing voice pitch. Its weights are under the non-commercial CC BY-NC 4.0 license.
@@ -519,8 +542,9 @@ Then open in Chrome:
 | Task | How |
 | --- | --- |
 | Translate arbitrary text | Click the extension icon → type/paste text → **Translate** or `Ctrl+Enter` |
+| Read source text without translating (popup) | Click the speaker icon next to the source text box → the text in the box is read aloud with word highlighting |
 | Translate selected text | Select text → click the floating **Translate** button (or `Alt+Shift+Y`; `Option+Shift+Y` on macOS) |
-| Read selected text aloud | Select text → click the floating **Read** button (or `Alt+Shift+R`; `Option+Shift+R` on macOS); press **Stop** to cancel |
+| Read selected text aloud (without translating) | Select text → click the floating **Read** button (or `Alt+Shift+R`; `Option+Shift+R` on macOS); press **Stop** to cancel |
 | Instant selection translation | Options → turn on **Instant selection translation** |
 | Translate the whole page | Right-click → TinyTranslate → Translate this page to Persian/English, or the **Translate page** button in the popup |
 | Restore the page | **Show original** on the bottom bar, or right-click → TinyTranslate → restore original page |

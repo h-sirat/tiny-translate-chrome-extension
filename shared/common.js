@@ -1,4 +1,18 @@
 /*
+ * Browser API namespace shim.
+ * Chrome (and Edge/Opera) expose `chrome.*`, Safari only exposes the
+ * promise-based `browser.*`, and Firefox exposes both.  When `chrome` is
+ * missing, alias `browser` onto it so the rest of the code can keep calling
+ * `chrome.*` with promises everywhere.  In Chrome `chrome` already exists, so
+ * this does nothing there.
+ */
+(function (global) {
+  if (typeof global.chrome === 'undefined' && typeof global.browser !== 'undefined') {
+    global.chrome = global.browser;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : self);
+
+/*
  * TinyTranslate — shared constants and small browser helpers.
  * Loaded by the popup, options page, content script and service worker.
  */
@@ -6,6 +20,21 @@
   'use strict';
 
   const TT = global.TT || (global.TT = {});
+
+  // Safari serves extension pages from safari-web-extension:// (Chrome uses
+  // chrome-extension://, Firefox moz-extension://).
+  TT.isSafari = function () {
+    try {
+      return (
+        typeof chrome !== 'undefined' &&
+        chrome.runtime &&
+        typeof chrome.runtime.getURL === 'function' &&
+        String(chrome.runtime.getURL('')).startsWith('safari-web-extension://')
+      );
+    } catch (err) {
+      return false;
+    }
+  };
 
   TT.LANGS = {
     fa: { code: 'fa', name: 'فارسی', english: 'Persian', dir: 'rtl', speech: 'fa-IR' },
@@ -218,7 +247,7 @@
       return 'بارگذاری مدل ترجمه ناموفق بود. فایل‌های اکستنشن را بررسی کنید.';
     }
     if (
-      /Cannot access (contents of )?(url|a )|Cannot access a chrome|chrome:\/\/|extensions gallery|cannot be scripted|Missing host permission|must request permission/i.test(
+      /Cannot access (contents of )?(url|a )|Cannot access a chrome|chrome:\/\/|safari-web-extension:\/\/|safari-extension:\/\/|extensions gallery|cannot be scripted|Missing host permission|must request permission/i.test(
         raw
       )
     ) {

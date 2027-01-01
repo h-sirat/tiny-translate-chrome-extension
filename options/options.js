@@ -484,6 +484,9 @@
   }
 
   async function openShortcutSettings() {
+    // Safari has no chrome://extensions/shortcuts page; the button is hidden
+    // there and this is only a safety net.
+    if (TT.isSafari()) return;
     try {
       if (chrome.tabs && typeof chrome.tabs.create === 'function') {
         await chrome.tabs.create({ url: SHORTCUTS_URL });
@@ -543,7 +546,15 @@
       shortcutKeys: $('shortcutKeys'),
       readShortcutKeys: $('readShortcutKeys'),
       shortcutSettingsBtn: $('shortcutSettingsBtn'),
+      shortcutSafariNote: $('shortcutSafariNote'),
     };
+
+    // Safari cannot open chrome://extensions/shortcuts: hide that button and
+    // explain the shortcut situation instead.
+    if (TT.isSafari()) {
+      if (els.shortcutSettingsBtn) els.shortcutSettingsBtn.hidden = true;
+      if (els.shortcutSafariNote) els.shortcutSafariNote.hidden = false;
+    }
 
     refreshShortcutHint();
     settings = await TT.getSettings();

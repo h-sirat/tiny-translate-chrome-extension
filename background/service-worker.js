@@ -28,10 +28,17 @@ const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 // Context menus
 // ---------------------------------------------------------------------------
 function createMenu(props) {
-  chrome.contextMenus.create(props, () => {
-    const err = chrome.runtime.lastError;
-    if (err) console.warn('[TinyTranslate] context menu:', err.message);
-  });
+  const onError = (err) => {
+    if (err) console.warn('[TinyTranslate] context menu:', (err && err.message) || err);
+  };
+  try {
+    // Chrome calls back with runtime.lastError; Safari/Firefox return the id
+    // synchronously and report failures by throwing or rejecting a promise.
+    const created = chrome.contextMenus.create(props, () => onError(chrome.runtime.lastError));
+    if (created && typeof created.catch === 'function') created.catch(onError);
+  } catch (err) {
+    onError(err);
+  }
 }
 
 function setupMenus() {
@@ -396,21 +403,23 @@ async function sendSelectionCommand(tabId, type) {
   }
 }
 
-chrome.commands.onCommand.addListener(async (command) => {
-  let type = null;
-  if (command === 'translate-selection') type = 'translate-selection-command';
-  else if (command === 'read-selection') type = 'read-selection-command';
-  if (!type) return;
-  try {
-    const tab = await activeTab();
-    if (!tab || tab.id == null) return;
-    await sendSelectionCommand(tab.id, type);
-  } catch (err) {
-    console.warn('[TinyTranslate] command failed:', err);
-    const tab = await activeTab().catch(() => null);
-    if (tab && tab.id != null) await flashBadge(tab.id);
-  }
-});
+if (chrome.commands && chrome.commands.onCommand) {
+  chrome.commands.onCommand.addListener(async (command) => {
+    let type = null;
+    if (command === 'translate-selection') type = 'translate-selection-command';
+    else if (command === 'read-selection') type = 'read-selection-command';
+    if (!type) return;
+    try {
+      const tab = await activeTab();
+      if (!tab || tab.id == null) return;
+      await sendSelectionCommand(tab.id, type);
+    } catch (err) {
+      console.warn('[TinyTranslate] command failed:', err);
+      const tab = await activeTab().catch(() => null);
+      if (tab && tab.id != null) await flashBadge(tab.id);
+    }
+  });
+}
 
 // ---------------------------------------------------------------------------
 // Runtime message router

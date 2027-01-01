@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "TinyTranslate — مترجم آفلاین فارسی",
   "short_name": "TinyTranslate",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "ترجمه آفلاین فارسی ↔ انگلیسی متن، انتخاب و صفحه‌ها با مدل TinyTranslate (متعلق به تلگرام، ۶۶ مگابایت)؛ خوانش صوتی، بدون ارسال داده.",
   "minimum_chrome_version": "116",
   "icons": {

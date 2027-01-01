@@ -404,15 +404,20 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 
 ### 📦 انتشار خودکار (GitHub Releases)
 
-ورک‌فلو `.github/workflows/release.yml` با push کردن هر تگ `v*` (هم‌نام با نسخهٔ `manifest.json`، مثلاً `v1.1.1`) اجرا می‌شود و سه خروجی را می‌سازد و به همان Release در GitHub پیوست می‌کند:
+ورک‌فلو `.github/workflows/release.yml` با push کردن هر تگ `v*` (هم‌نام با نسخهٔ `manifest.json`، مثلاً `v1.1.1`) اجرا می‌شود، خروجی کروم و فایرفاکس را می‌سازد و به همان Release در GitHub پیوست می‌کند:
 
 | Job | Runner | خروجی | توضیح |
 | --- | --- | --- | --- |
 | `chrome` | `ubuntu-latest` | `tiny-translate-chrome-v<version>.zip` | اکستنشن unpacked کروم |
 | `firefox` | `ubuntu-latest` | `tiny-translate-firefox-v<version>.zip` + در صورت تنظیم کلیدها `...xpi` | اگر Secretهای `WEB_EXT_API_KEY` و `WEB_EXT_API_SECRET` (کلیدهای رایگان AMO) تنظیم شده باشند، با `web-ext sign --channel unlisted` نسخهٔ امضاشدهٔ `.xpi` ساخته و پیوست می‌شود؛ وگرنه فقط zip امضانشده پیوست می‌شود و در لاگ کار هشدار می‌دهد. |
-| `safari` | `macos-latest` | `tiny-translate-safari-v<version>.zip` | شامل `TinyTranslate.app` (امضای ad-hoc، بدون notarization) + `INSTALL-SAFARI.md` |
 
 نکات:
+- **سافاری (پیوست دستی):** runnerهای macOS در GitHub Actions برای این مخزن چند بار پشت سر هم بدون تخصیص runner لغو شدند؛ به همین دلیل ساخت سافاری از ورک‌فلوی تگ حذف شده است. خروجی سافاری را محلی بسازید و به Release پیوست کنید:
+  ```bash
+  node scripts/build-safari.mjs --clean --build
+  # خروجی: dist/tiny-translate-safari-v<version>.zip (شامل TinyTranslate.app + INSTALL-SAFARI.md)
+  ```
+  این zip را در صفحهٔ همان Release به بخش Assets بکشید (Drag & Drop). ورک‌فلوی دستی `.github/workflows/safari-release.yml` هم برای زمانی که runner مک در دسترس باشد نگه داشته شده است (Actions ← Safari Release ← Run workflow با تگ Release).
 - **کلیدهای AMO (اختیاری اما توصیه‌شده):** از [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) → API Keys بگیرید و در GitHub → Settings → Secrets and variables → Actions با نام‌های `WEB_EXT_API_KEY` و `WEB_EXT_API_SECRET` ذخیره کنید. بدون آن‌ها نسخهٔ فایرفاکس فقط به‌صورت zip امضانشده منتشر می‌شود (نصب موقت با `about:debugging`).
 - **سافاری بدون حساب Apple Developer:** خروجی همیشه ad-hoc و آزمایشی است؛ کاربر باید مراحل [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) را انجام دهد و بعد از هر ری‌استارت سافاری **Allow Unsigned Extensions** را دوباره روشن کند.
 - متن توضیحات Release از `.github/release-notes.md` خوانده می‌شود و راهنمای نصب هر سه مرورگر را دارد.
@@ -819,15 +824,20 @@ LICENSE-tinytranslate.txt      Apache 2.0 license of the TinyTranslate engine (o
 
 ### 📦 Automated release (GitHub Releases)
 
-The `.github/workflows/release.yml` workflow runs when a `v*` tag matching the manifest version is pushed (e.g. `v1.1.1`) and attaches three builds to that GitHub Release:
+The `.github/workflows/release.yml` workflow runs when a `v*` tag matching the manifest version is pushed (e.g. `v1.1.1`), builds the Chrome and Firefox packages and attaches them to that GitHub Release:
 
 | Job | Runner | Output | Notes |
 | --- | --- | --- | --- |
 | `chrome` | `ubuntu-latest` | `tiny-translate-chrome-v<version>.zip` | Unpacked Chrome extension |
 | `firefox` | `ubuntu-latest` | `tiny-translate-firefox-v<version>.zip` + `...xpi` when configured | With the `WEB_EXT_API_KEY` / `WEB_EXT_API_SECRET` repository secrets (free AMO API keys), `web-ext sign --channel unlisted` produces a signed `.xpi` that is attached too; otherwise the unsigned zip is attached and the job logs a notice. |
-| `safari` | `macos-latest` | `tiny-translate-safari-v<version>.zip` | Contains `TinyTranslate.app` (ad-hoc signed, not notarized) + `INSTALL-SAFARI.md` |
 
 Notes:
+- **Safari (manual attach):** GitHub-hosted macOS runners repeatedly failed to start for this repository (jobs stayed queued and were cancelled), so the Safari build was removed from the tag workflow. Build and attach the Safari zip locally:
+  ```bash
+  node scripts/build-safari.mjs --clean --build
+  # output: dist/tiny-translate-safari-v<version>.zip (TinyTranslate.app + INSTALL-SAFARI.md)
+  ```
+  Drag that zip into the Release's Assets section. The manual `.github/workflows/safari-release.yml` workflow is kept for when a macOS runner is available (Actions → Safari Release → Run workflow with the release tag).
 - **AMO keys (optional but recommended):** create API keys at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) and store them as GitHub → Settings → Secrets and variables → Actions secrets named `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`. Without them the Firefox build is published as an unsigned zip only (temporary `about:debugging` install).
 - **Safari without an Apple Developer account:** the output is always ad-hoc/experimental; users must follow [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) and re-enable **Allow Unsigned Extensions** after each Safari restart.
 - Release notes come from `.github/release-notes.md` and include install instructions for all three browsers.

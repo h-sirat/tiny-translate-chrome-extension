@@ -123,9 +123,9 @@ function readJson(file) {
   }
 }
 
-function run(cmd, args, { capture = false } = {}) {
+function run(cmd, args, { capture = false, cwd = ROOT } = {}) {
   return spawnSync(cmd, args, {
-    cwd: ROOT,
+    cwd,
     stdio: capture ? ['ignore', 'pipe', 'pipe'] : 'inherit',
     encoding: 'utf8',
   });
@@ -305,6 +305,24 @@ function build(opts, project) {
   const app = path.join(opts.derivedData, 'Build', 'Products', `${opts.configuration}`, `${opts.appName}.app`);
   log(`Build succeeded: ${path.relative(ROOT, app)}`);
   log('The app is ad-hoc signed ("Sign to Run Locally") and keeps its App Sandbox entitlements, which Safari/pkd needs to register the extension. To try it locally: open it once, then choose Safari › Develop › Allow Unsigned Extensions (newer builds: Safari › Settings › Developer) and enable TinyTranslate in Safari › Settings › Extensions.');
+
+  // Package the app + install guide as the GitHub Release asset.
+  const version = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.safari.json'), 'utf8')).version;
+  const pkgDir = path.join(ROOT, 'dist', 'safari-package');
+  const zipPath = path.join(ROOT, 'dist', `tiny-translate-safari-v${version}.zip`);
+  fs.rmSync(pkgDir, { recursive: true, force: true });
+  fs.mkdirSync(pkgDir, { recursive: true });
+  fs.rmSync(zipPath, { force: true });
+  const copy = run('cp', ['-R', app, pkgDir]);
+  if (copy.status !== 0) fail('Cannot copy the built app into dist/safari-package');
+  const guide = path.join(ROOT, 'docs', 'SAFARI-INSTALL.md');
+  if (fs.existsSync(guide)) {
+    fs.copyFileSync(guide, path.join(pkgDir, 'INSTALL-SAFARI.md'));
+  }
+  const zip = run('zip', ['-r', '-y', '-X', '-q', zipPath, `${opts.appName}.app`, 'INSTALL-SAFARI.md'], { cwd: pkgDir });
+  if (zip.status !== 0) fail('Cannot create the Safari release zip (zip failed)');
+  log(`Release zip: ${path.relative(ROOT, zipPath)}`);
+  log('Attach this zip to the GitHub Release manually (GitHub-hosted macOS runners have not been starting for this repository).');
 }
 
 function main() {

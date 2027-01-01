@@ -1,0 +1,49 @@
+name: Safari Release (manual)
+
+# GitHub-hosted macOS runners repeatedly failed to start for this repository
+# (jobs stayed queued for 15 minutes and were cancelled), so the Safari asset is
+# built locally with `node scripts/build-safari.mjs --clean --build` and attached
+# to the release manually. This workflow is kept for when a macOS runner is
+# available: run it from the Actions tab with an existing release tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag (e.g. v1.1.1)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  safari:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+          lfs: true
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build and package Safari app
+        run: |
+          set -euo pipefail
+          node scripts/build-safari.mjs --clean --build
+          VERSION="$(python3 -c 'import json; print(json.load(open("manifest.safari.json"))["version"])')"
+          test -f "dist/tiny-translate-safari-v${VERSION}.zip"
+
+      - name: Upload Safari asset to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          TAG="${{ inputs.tag }}"
+          VERSION="$(python3 -c 'import json; print(json.load(open("manifest.safari.json"))["version"])')"
+          gh release upload "$TAG" "dist/tiny-translate-safari-v${VERSION}.zip" --clobber

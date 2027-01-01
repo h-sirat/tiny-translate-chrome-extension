@@ -101,51 +101,8 @@ jobs:
           path: dist/release/*
           if-no-files-found: error
 
-  safari:
-    # macos-latest (macOS 26 arm64) repeatedly failed to acquire a runner; macos-15 is a GA arm64 image with Xcode.
-    runs-on: macos-15
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          lfs: true
-
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - name: Build Safari app (ad-hoc signed, not notarized)
-        run: |
-          set -euo pipefail
-          VERSION="$(python3 -c 'import json; print(json.load(open("manifest.safari.json"))["version"])')"
-          TAG="${GITHUB_REF_NAME}"
-          if [ "$TAG" != "v$VERSION" ]; then
-            echo "::error::Tag $TAG does not match manifest.safari.json version $VERSION"
-            exit 1
-          fi
-          node scripts/build-safari.mjs --clean --build
-          APP="build/safari-derived/Build/Products/Release/TinyTranslate.app"
-          test -d "$APP"
-          mkdir -p dist/safari-package
-          cp -R "$APP" dist/safari-package/
-          cp docs/SAFARI-INSTALL.md dist/safari-package/INSTALL-SAFARI.md
-          # Plain zip (symlinks preserved, no AppleDouble xattr entries) so that
-          # extracting with either Archive Utility or `unzip` keeps the ad-hoc
-          # code signature valid.
-          (cd dist/safari-package && zip -r -y -X -q "../tiny-translate-safari-v${VERSION}.zip" TinyTranslate.app INSTALL-SAFARI.md)
-          ls -lh "dist/tiny-translate-safari-v${VERSION}.zip"
-          echo "NOTE: Safari build is ad-hoc signed (no Apple Developer account) and requires Allow Unsigned Extensions in Safari; see docs/SAFARI-INSTALL.md."
-
-      - name: Upload Safari artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: safari-zip
-          path: dist/tiny-translate-safari-v*.zip
-          if-no-files-found: error
-
   release:
-    needs: [chrome, firefox, safari]
+    needs: [chrome, firefox]
     runs-on: ubuntu-latest
     steps:
       - name: Checkout

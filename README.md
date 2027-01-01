@@ -216,6 +216,38 @@ node scripts/build-firefox.mjs
 
 > **نکته:** در فایرفاکس نشانی `chrome://extensions/shortcuts` وجود ندارد؛ میان‌برها را از `about:addons` ← منوی چرخ‌دنده (⚙) ← **Manage Extension Shortcuts** تغییر دهید (دکمهٔ «تغییر میان‌برها» در صفحهٔ تنظیمات نشانی `about:addons` را کپی و مسیر را نشان می‌دهد، چون فایرفاکس اجازهٔ باز کردن مستقیم صفحه‌های `about:` را به اکستنشن نمی‌دهد). صفحه‌های داخلی فایرفاکس (`about:` و `moz-extension://`) قابل ترجمه نیستند.
 
+#### 🍎 ساخت و اجرا در سافاری (macOS)
+
+نسخهٔ سافاری فقط روی **macOS** پشتیبانی می‌شود (از iOS پشتیبانی نمی‌شود) و از همان کد و بدون وابستگی اضافه، از روی `manifest.safari.json` ساخته می‌شود: مجوز `offscreen` حذف شده، `background.service_worker` به `background.scripts` تبدیل شده (موتور ترجمه و صوت مستقیم در صفحهٔ پس‌زمینه اجرا می‌شود) و CSP با `'wasm-unsafe-eval'` بدون تغییر مانده است. فایل `manifest.json` اصلی همچنان مخصوص کروم است.
+
+**پیش‌نیاز:** macOS، Xcode (شامل `xcrun safari-web-extension-converter` و `xcodebuild`) و Node.js.
+
+```bash
+node scripts/build-safari.mjs            # فقط ساخت dist/safari از manifest.safari.json
+node scripts/build-safari.mjs --convert  # + ساخت پروژهٔ Xcode در build/safari-xcode/
+node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebuild (امضای ad-hoc)
+```
+
+خروجی `--build` برنامه‌ای با امضای ad-hoc («Sign to Run Locally») در `build/safari-derived/Build/Products/Release/TinyTranslate.app` است؛ چون entitlementهای App Sandbox حفظ می‌شوند، Safari افزونه را می‌شناسد. پوشه‌های `dist/` و `build/` در git نادیده گرفته می‌شوند.
+
+**اجرای آزمایشی روی مک:**
+
+1. پروژهٔ Xcode را باز کنید (`build/safari-xcode/TinyTranslate/TinyTranslate.xcodeproj`) و Run بزنید، یا برنامهٔ ساخته‌شده را یک بار اجرا کنید تا سافاری اکستنشن را بشناسد.
+2. در سافاری منوی **Develop** را نمایش دهید (Safari › Settings › Advanced) و **Develop › Allow Unsigned Extensions** را انتخاب کنید (در نسخه‌های جدید: Safari › Settings › Developer). این اجازه پس از هر بار اجرای مجدد سافاری باید دوباره داده شود.
+3. در Safari › Settings › Extensions گزینهٔ **TinyTranslate** را فعال کنید و در بخش دسترسی وب‌سایت‌ها اجازهٔ دسترسی به همهٔ سایت‌ها (یا سایت‌های موردنظر) را بدهید.
+
+**توزیع:** انتشار عمومی (بیرون از حالت توسعه) نیاز به امضا، notarization و توزیع از App Store یا Developer ID دارد که مستلزم عضویت در **Apple Developer Program** است؛ خروجی با امضای ad-hoc این اسکریپت فقط برای آزمایش محلی است.
+
+**محدودیت‌های نسخهٔ سافاری:**
+
+- فقط macOS؛ نسخهٔ iOS ساخته یا آزمایش نشده است.
+- خوانش عصبی (مدل‌های صوتی tiny-ava v2 و Cilla Mini) در سافاری کار نمی‌کند: سافاری پخش صدا از `AudioContext` صفحهٔ پس‌زمینه را مسدود می‌کند (حتی با کلیک کاربر). در سافاری خوانش فقط با صداهای سیستمی انجام می‌شود و بخش دانلود مدل‌های صوتی در تنظیمات پنهان می‌شود.
+- سافاری صداهای فارسی نصب‌شده (مثل «داریوش») را در `speechSynthesis.getVoices()` نشان نمی‌دهد؛ بنابراین در فهرست صداهای فارسی فقط «خودکار» وجود دارد و سافاری خودش بهترین صدای سیستمی را انتخاب می‌کند و خوانش فارسی درست انجام می‌شود. به همین دلیل راهنمای «صدای داریوش نصب نیست» در سافاری پنهان شده و متن‌های تنظیمات و پاپ‌آپ برای سافاری جداگانه نوشته شده‌اند.
+- صفحهٔ `chrome://extensions/shortcuts` در سافاری وجود ندارد؛ در صفحهٔ تنظیمات، دکمهٔ «تغییر میان‌برها» پنهان می‌شود و یادداشت کوتاهی نمایش داده می‌شود. میان‌برها (`⌥⇧Y` و `⌥⇧R`) در سافاری ۲۶ به بعد از روی manifest ثبت می‌شوند و ممکن است در تنظیمات سافاری قابل ویرایش نباشند.
+- `storage.sync` در سافاری مانند `storage.local` عمل می‌کند و بین دستگاه‌ها همگام نمی‌شود.
+- زیرمنوهای منوی راست‌کلیک در سافاری پشتیبانی نمی‌شوند؛ ممکن است گزینه‌های TinyTranslate در ریشهٔ منوی راست‌کلیک نمایش داده شوند.
+- پخش صدای مدل‌های صوتی عصبی (tiny-ava v2 و Cilla Mini) از طریق `AudioContext` در صفحهٔ پس‌زمینه انجام می‌شود و سافاری آن را مسدود می‌کند؛ به همین دلیل خوانش عصبی در سافاری غیرفعال است و فقط صداهای سیستمی (`speechSynthesis`) در دسترس‌اند.
+
 #### امتحان با صفحه‌های آزمایشی
 
 در پوشهٔ `tests/fixtures` دو صفحهٔ آماده با محتوای ترکیبی فارسی/انگلیسی، لینک، کد، تصویر، لیست و نقل‌قول وجود دارد:
@@ -302,6 +334,10 @@ flowchart LR
 manifest.json                  تنظیمات اکستنشن کروم (MV3)
 manifest.firefox.json          تنظیمات نسخهٔ فایرفاکس (MV3؛ background.scripts به‌جای service worker و بدون offscreen)
 scripts/build-firefox.mjs      ساخت پوشهٔ آمادهٔ dist/firefox و zip مخصوص AMO (بدون وابستگی، فقط Node)
+
+manifest.json                  تنظیمات اکستنشن (MV3) — مخصوص کروم
+manifest.safari.json           تنظیمات نسخهٔ سافاری (background.scripts بدون offscreen)
+scripts/build-safari.mjs       ساخت dist/safari، تبدیل به پروژهٔ Xcode و کامپایل با xcodebuild (فقط macOS)
 background/service-worker.js   منوها، میان‌برها، مسیریابی پیام‌ها، تزریق CSS فونت و اسکریپت
 offscreen/offscreen.{html,js}  میزبان سند Offscreen و ترجمه/صوت (استخر Workerهای موتور)
 shared/engine-pool.js         استخر تنبل Workerها برای اجرای موازی ترجمه‌ها (مشترک بین Offscreen و پیش‌نمایش)
@@ -349,7 +385,7 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 - فقط **فارسی ↔ انگلیسی** پشتیبانی می‌شود؛ متن‌های بدون حرف فارسی/انگلیسی (اعداد محض، سیریلیک، عربیِ بدون حروف مشترک و …) قابل ترجمه نیستند و پیام راهنما نمایش داده می‌شود.
 - این یک مدل کوچک روی دستگاه است؛ کیفیت ترجمه برای جمله‌های روزمره و کوتاه خوب است، اما برای متون تخصصی یا بسیار طولانی ممکن است به‌اندازهٔ مدل‌های ابری روان نباشد. ترجمه‌های طولانی چند ثانیه طول می‌کشد (مدل **TinyTranslate (متعلق به تلگرام)** روی CPU اجرا می‌شود).
 - سقف طول متن در پنجرهٔ ترجمه ۵٬۰۰۰ نویسه و در انتخاب متن ۶٬۰۰۰ نویسه است.
-- صفحه‌های داخلی مرورگر (در کروم `chrome://…` و در فایرفاکس `about:…` و `moz-extension://…`)، فروشگاه افزونه‌ها و برخی صفحه‌های محافظت‌شده قابل ترجمه نیستند؛ در این موارد پیام فارسی مناسب نشان داده می‌شود.
+- صفحه‌های داخلی مرورگر (`chrome://…` در کروم، `about:…` و `moz-extension://…` در فایرفاکس و `safari-web-extension://…` در سافاری)، فروشگاه افزونه‌ها و برخی صفحه‌های محافظت‌شده قابل ترجمه نیستند؛ در این موارد پیام فارسی مناسب نشان داده می‌شود.
 - محتوایی که پس از ترجمه به‌صورت پویا به صفحه اضافه شود (مثلاً اسکرول بی‌نهایت) خودکار ترجمه نمی‌شود؛ کافی است دوباره ترجمهٔ صفحه را اجرا کنید.
 - سند Offscreen و Workerها بعد از بی‌کاری طولانی ممکن است توسط کروم بسته شوند؛ درخواست بعدی به‌صورت خودکار آن‌ها را دوباره ایجاد و مدل را بارگذاری می‌کند (بار اول چند ثانیه). در فایرفاکس نیز صفحهٔ پس‌زمینه (Event Page) پس از مدتی بی‌کاری تخلیه می‌شود، بنابراین اولین ترجمه پس از یک وقفه مدل را از نو بارگذاری می‌کند. هر Worker استخر نسخهٔ خودش از مدل را در حافظهٔ رم نگه می‌دارد؛ به همین دلیل تعداد Workerها حداکثر ۴ است و روی دستگاه‌های کم‌حافظه (≤ ۴ گیگابایت) به ۲ و (≤ ۲ گیگابایت) به ۱ کاهش می‌یابد.
 - در صفحه‌های دارای iframe، ترجمهٔ صفحه از فریم اصلی فعال می‌شود و اسکریپت محتوا در همهٔ فریم‌ها برای انتخاب متن و منوی راست‌کلیک حاضر است.
@@ -558,6 +594,38 @@ This writes `dist/firefox/` and `dist/tiny-translate-firefox-v<version>.zip`.
 
 > **Note:** Firefox has no `chrome://extensions/shortcuts` page; change shortcuts in `about:addons` → gear menu (⚙) → **Manage Extension Shortcuts** (the “Change shortcuts” button on the Options page copies the `about:addons` address and shows the path, since Firefox does not let extensions open `about:` pages directly). Firefox-internal pages (`about:` and `moz-extension://`) cannot be translated.
 
+#### 🍎 Build & run in Safari (macOS)
+
+The Safari build targets **macOS only** (iOS is not supported). It uses the same runtime code with no extra dependencies and is driven by `manifest.safari.json`: the `offscreen` permission is dropped, `background.service_worker` is replaced by `background.scripts` (the background page hosts the translation and speech engine itself), and the CSP keeps `'wasm-unsafe-eval'`. The root `manifest.json` stays Chrome-only.
+
+**Requirements:** macOS, Xcode (for `xcrun safari-web-extension-converter` and `xcodebuild`) and Node.js.
+
+```bash
+node scripts/build-safari.mjs            # assemble dist/safari from manifest.safari.json only
+node scripts/build-safari.mjs --convert  # + generate the Xcode project in build/safari-xcode/
+node scripts/build-safari.mjs --build    # + Release build with xcodebuild (ad-hoc signed)
+```
+
+`--build` produces an ad-hoc signed (“Sign to Run Locally”) app at `build/safari-derived/Build/Products/Release/TinyTranslate.app`; because the App Sandbox entitlements are preserved, Safari/pkd registers the extension. `dist/` and `build/` are gitignored.
+
+**Try it locally on a Mac:**
+
+1. Open the generated project (`build/safari-xcode/TinyTranslate/TinyTranslate.xcodeproj`) and press Run, or launch the built app once so Safari discovers the extension.
+2. Show the **Develop** menu in Safari (Safari › Settings › Advanced) and choose **Develop › Allow Unsigned Extensions** (newer builds: Safari › Settings › Developer). This permission must be granted again after each Safari relaunch.
+3. Enable **TinyTranslate** in Safari › Settings › Extensions and allow website access (all sites or chosen sites).
+
+**Distribution:** shipping outside development mode requires code signing, notarization and App Store or Developer ID distribution, which needs an **Apple Developer Program** membership. The ad-hoc signed output of this script is for local testing only.
+
+**Safari limitations:**
+
+- macOS only; no iOS build has been made or tested.
+- Neural read-aloud (the tiny-ava v2 and Cilla Mini voice models) does not work in Safari: Safari keeps the background page `AudioContext` suspended even after a user click. In Safari, read-aloud uses system voices only and the voice-model download boxes are hidden in Options.
+- Safari does not list the installed Persian voices (such as Dariush) in `speechSynthesis.getVoices()`, so the voice list only offers “auto” for Persian; Safari picks the best system voice automatically and Persian read-aloud works. The “Dariush is not installed” tip is therefore hidden in Safari, and the Options/Popup notes are Safari-specific.
+- Safari has no `chrome://extensions/shortcuts` page; the Options page hides the “change shortcuts” button and shows a short note instead. The `⌥⇧Y` / `⌥⇧R` commands come from the manifest `commands` key, which Safari supports from version 26, and may not be editable in Safari's settings.
+- `storage.sync` behaves like `storage.local` in Safari and does not sync between devices.
+- Safari does not support context-menu submenus; the TinyTranslate items may appear at the top level of the right-click menu.
+- Neural voices (tiny-ava v2 and Cilla Mini) play through an `AudioContext` in the background page, which Safari suspends; neural read-aloud is therefore disabled in Safari and only system voices (`speechSynthesis`) are available.
+
 #### Try the bundled test pages
 
 `tests/fixtures` contains two ready-made pages with mixed Persian/English content, links, code, images, lists and quotes:
@@ -644,6 +712,10 @@ flowchart LR
 manifest.json                  Extension manifest for Chrome (MV3)
 manifest.firefox.json          Firefox manifest (MV3; background.scripts instead of a service worker, no offscreen)
 scripts/build-firefox.mjs      Builds dist/firefox and the AMO zip (dependency-free, Node only)
+
+manifest.json                  Extension manifest (MV3) — Chrome
+manifest.safari.json           Safari manifest (background.scripts, no offscreen permission)
+scripts/build-safari.mjs       Safari build: dist/safari → Xcode project → xcodebuild (macOS only)
 background/service-worker.js   Context menus, shortcuts, message routing, font CSS & script injection
 offscreen/offscreen.{html,js}  Offscreen document host for translation/speech (engine worker pool)
 shared/engine-pool.js         Lazy worker pool for parallel translations (shared by offscreen & preview)
@@ -691,7 +763,7 @@ LICENSE-tinytranslate.txt      Apache 2.0 license of the TinyTranslate engine (o
 - Only **Persian ↔ English** is supported. Text with no Persian/English letters (digits only, Cyrillic, Arabic without shared letters, …) is not translatable and shows a guidance message.
 - This is a small on-device model: everyday, short sentences translate well, but very long or highly technical text may not be as fluent as large cloud models. Long translations take a few seconds (the **TinyTranslate model (owned by Telegram)** runs on CPU).
 - Text limits: 5,000 characters in the popup, 6,000 characters for selection translation.
-- Browser-internal pages (`chrome://…` in Chrome, `about:…` and `moz-extension://…` in Firefox), the Web Store and some protected pages cannot be translated; a clear Persian message is shown instead.
+- Browser-internal pages (`chrome://…` in Chrome, `about:…` and `moz-extension://…` in Firefox, `safari-web-extension://…` in Safari), the Web Store and some protected pages cannot be translated; a clear Persian message is shown instead.
 - Content added dynamically after translation (e.g. infinite scroll) is not translated automatically — just run page translation again.
 - The offscreen document and its workers may be shut down by Chrome after long idle periods; the next request recreates them and reloads the model automatically (a few seconds on first use). In Firefox the background event page is likewise unloaded after idle, so the first translation after a pause cold-starts the model again. Each pool worker keeps its own copy of the model in RAM, which is why the pool is capped at 4 workers and scaled down on low-memory devices (≤ 4 GB → 2, ≤ 2 GB → 1).
 - On pages with iframes, page translation starts from the top frame, while the content script runs in every frame for selection and the context menu.

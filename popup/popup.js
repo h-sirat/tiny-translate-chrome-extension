@@ -771,7 +771,15 @@
     if (!els.faVoiceSelect || !els.enVoiceSelect) return;
     TT.populateVoiceSelect(els.faVoiceSelect, 'fa', state.settings.faVoice, state.hasAvaModel, state.hasCillaModel);
     TT.populateVoiceSelect(els.enVoiceSelect, 'en', state.settings.enVoice, state.hasAvaModel, state.hasCillaModel);
-    if (els.voiceModelHint) els.voiceModelHint.hidden = !!(state.hasAvaModel || state.hasCillaModel);
+    if (els.voiceModelHint) {
+      if (TT.isSafari()) {
+        els.voiceModelHint.textContent =
+          'در سافاری خوانش فقط با صداهای سیستم انجام می‌شود؛ صدای فارسی «خودکار» با بهترین صدای سیستم پخش می‌شود و برای انگلیسی می‌توانید یکی از صداهای فهرست را انتخاب کنید.';
+        els.voiceModelHint.hidden = false;
+      } else {
+        els.voiceModelHint.hidden = !!(state.hasAvaModel || state.hasCillaModel);
+      }
+    }
   }
 
   // Preload downloaded neural models in the background so the first "listen"

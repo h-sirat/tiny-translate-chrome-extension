@@ -113,6 +113,13 @@
 
   function renderMacVoiceTip() {
     if (!els.macVoiceTip) return;
+    // Safari does not expose the installed Persian voices through
+    // speechSynthesis.getVoices(), but "auto" reads Persian correctly with the
+    // system voice, so the "Dariush is not installed" tip would be wrong there.
+    if (TT.isSafari()) {
+      els.macVoiceTip.hidden = true;
+      return;
+    }
     const isMac = isMacDesktop();
     const loaded = systemVoicesLoaded();
     els.macVoiceTip.hidden = !isMac || !loaded;
@@ -148,7 +155,7 @@
     if (findDariushVoice()) {
       showToast('صدای «داریوش» پیدا شد و در فهرست صداهای فارسی قرار گرفت.', 3500);
     } else {
-      showToast('صدای «داریوش» هنوز پیدا نشد؛ اگر همین حالا نصبش کردید، Chrome را یک‌بار ببندید و دوباره باز کنید.', 5000);
+      showToast('صدای «داریوش» هنوز پیدا نشد؛ اگر همین حالا نصبش کردید، مرورگر را یک‌بار ببندید و دوباره باز کنید.', 5000);
     }
   }
 
@@ -513,6 +520,9 @@
   }
 
   async function openShortcutSettings() {
+    // Safari has no chrome://extensions/shortcuts page; the button is hidden
+    // there and this is only a safety net.
+    if (TT.isSafari()) return;
     try {
       if (chrome.tabs && typeof chrome.tabs.create === 'function') {
         await chrome.tabs.create({ url: SHORTCUTS_URL });
@@ -572,17 +582,39 @@
       shortcutKeys: $('shortcutKeys'),
       readShortcutKeys: $('readShortcutKeys'),
       shortcutSettingsBtn: $('shortcutSettingsBtn'),
+      shortcutSafariNote: $('shortcutSafariNote'),
     };
 
     applyShortcutUi();
+
+    // Safari cannot open chrome://extensions/shortcuts: hide that button and
+    // explain the shortcut situation instead.  Safari also blocks the neural
+    // TTS AudioContext in the background page (autoplay policy), so hide the
+    // neural model boxes and keep the system voices only.
+    if (TT.isSafari()) {
+      if (els.shortcutSettingsBtn) els.shortcutSettingsBtn.hidden = true;
+      if (els.shortcutSafariNote) els.shortcutSafariNote.hidden = false;
+      const avaBox = $('avaBox');
+      const cillaBox = $('cillaBox');
+      if (avaBox) avaBox.hidden = true;
+      if (cillaBox) cillaBox.hidden = true;
+      const safariVoiceNote = $('safariVoiceNote');
+      if (safariVoiceNote) safariVoiceNote.hidden = false;
+      const voiceModelsNote = $('voiceModelsNote');
+      if (voiceModelsNote) voiceModelsNote.hidden = true;
+      if (els.macVoiceTip) els.macVoiceTip.hidden = true;
+    }
+
     refreshShortcutHint();
     settings = await TT.getSettings();
     applyForm(settings);
     refreshHistoryHint();
-    renderAvaStatus('checking');
-    renderCillaStatus('checking');
-    refreshAvaState();
-    refreshCillaState();
+    if (!TT.isSafari()) {
+      renderAvaStatus('checking');
+      renderCillaStatus('checking');
+      refreshAvaState();
+      refreshCillaState();
+    }
     try {
       if (globalThis.speechSynthesis && typeof speechSynthesis.addEventListener === 'function') {
         speechSynthesis.addEventListener('voiceschanged', repopulateVoices);

@@ -82,6 +82,9 @@
               <svg class="shortcut-open-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
             </button>
           </div>
+          <div id="shortcutSafariNote" class="hint-strip soft" hidden>
+            <span>سافاری صفحهٔ <code dir="ltr">chrome://extensions/shortcuts</code> را ندارد؛ میان‌برها در سافاری ۲۶ به بعد از روی manifest اکستنشن ثبت می‌شوند و ممکن است در تنظیمات سافاری قابل تغییر نباشند. ترجمه و خوانش انتخاب با منوی راست‌کلیک و دکمه‌های شناور روی متن انتخاب‌شده همیشه در دسترس است.</span>
+          </div>
           <div class="hint-strip soft">
             <span>کلیک راست روی متن انتخاب‌شده ← <strong>TinyTranslate</strong> ← «ترجمه انتخاب» یا «خوانش متن انتخاب‌شده» همیشه در دسترس است.</span>
           </div>
@@ -151,7 +154,7 @@
                   <li><bdi dir="ltr">System Settings</bdi> (تنظیمات سیستم) ← <bdi dir="ltr">Accessibility</bdi> (دسترس‌پذیری) ← <bdi dir="ltr">Spoken Content</bdi> (محتوای صوتی؛ در نسخه‌های جدید: <bdi dir="ltr">Read &amp; Speak</bdi>)</li>
                   <li>روی <bdi dir="ltr">System Voice</bdi> ← <bdi dir="ltr">Manage Voices…</bdi> کلیک کنید.</li>
                   <li>در فهرست زبان‌ها <bdi dir="ltr">Persian</bdi> را باز کنید و کنار <bdi dir="ltr">Dariush</bdi> (داریوش) تیک بزنید تا دانلود شود.</li>
-                  <li>به این صفحه برگردید و «بررسی دوباره» را بزنید؛ اگر صدا ظاهر نشد، Chrome را یک‌بار ببندید و دوباره باز کنید.</li>
+                  <li>به این صفحه برگردید و «بررسی دوباره» را بزنید؛ اگر صدا ظاهر نشد، مرورگر را یک‌بار ببندید و دوباره باز کنید.</li>
                 </ol>
                 <button id="macVoiceRefreshBtn" class="btn btn-soft" type="button">بررسی دوبارهٔ صداها</button>
               </div>
@@ -179,7 +182,8 @@
               <button id="cillaDeleteBtn" class="btn btn-soft is-danger" type="button" hidden>حذف مدل صوتی</button>
             </div>
           </div>
-          <p class="note">«سرعت خوانش متن فارسی» و «سرعت خوانش متن انگلیسی» سرعت پخش همهٔ متن‌های فارسی و انگلیسی را کنترل می‌کنند؛ چه متن مبدأ باشد، چه ترجمه یا متن انتخاب‌شده در صفحه. هر دو جدا از هم تنظیم می‌شوند.<br>برای هر زبان می‌توانید یکی از <strong>صداهای نصب‌شدهٔ سیستم</strong> را انتخاب کنید یا یکی از مدل‌های صوتی آفلاین را دانلود کنید: <strong>tiny-ava v2</strong> با سه صدای <strong>پریسا</strong> و <strong>مانا</strong> (فارسی زنانه) و <strong>مایا</strong> (انگلیسی آمریکایی زنانه) — و <strong>Cilla Mini</strong> فقط برای فارسی با سه صدای <strong>پریسا</strong> و <strong>زنانه ۱</strong> و <strong>مردانه ۲</strong>. هر دو مدل کاملاً آفلاین روی دستگاه اجرا می‌شوند و فقط با کلیک شما دانلود می‌شوند. مدل tiny-ava اثر Mehdi Allahyari / OncillaAI با مجوز CC BY 4.0 است. مدل Cilla Mini از <bdi dir="ltr">mehdi-hf/cilla-mini</bdi> با مجوز CC BY-NC 4.0 (فقط استفادهٔ غیرتجاری) است و با موتور Phonon اجرا می‌شود؛ واژه‌های انگلیسی داخل متن فارسی (مثل Google یا Claude) مانند مدل tiny-ava به خط فارسی برگردانده و خوانده می‌شوند. برای متن‌های کاملاً انگلیسی از tiny-ava (مایا) یا صدای سیستم استفاده کنید. سرعت خوانش در هر دو مدل بدون تغییر لحن صدا اعمال می‌شود.</p>
+          <p class="note" id="safariVoiceNote" hidden>«سرعت خوانش متن فارسی» و «سرعت خوانش متن انگلیسی» سرعت پخش همهٔ متن‌های فارسی و انگلیسی را کنترل می‌کنند؛ چه متن مبدأ باشد، چه ترجمه یا متن انتخاب‌شده در صفحه. هر دو جدا از هم تنظیم می‌شوند.<br>در سافاری خوانش فقط با <strong>صداهای سیستم</strong> انجام می‌شود و مدل‌های صوتی آفلاین (tiny-ava v2 و Cilla Mini) در سافاری در دسترس نیستند؛ سافاری پخش صدای این مدل‌ها را در پس‌زمینه مسدود می‌کند. سافاری صداهای فارسی نصب‌شده (مثل «داریوش») را در فهرست صداها نشان نمی‌دهد؛ گزینهٔ «خودکار» بهترین صدای سیستمی موجود را خودکار انتخاب می‌کند و خوانش فارسی درست انجام می‌شود. برای انگلیسی می‌توانید یکی از صداهای سیستم را از فهرست انتخاب کنید یا «خودکار» را نگه دارید.</p>
+          <p class="note" id="voiceModelsNote">«سرعت خوانش متن فارسی» و «سرعت خوانش متن انگلیسی» سرعت پخش همهٔ متن‌های فارسی و انگلیسی را کنترل می‌کنند؛ چه متن مبدأ باشد، چه ترجمه یا متن انتخاب‌شده در صفحه. هر دو جدا از هم تنظیم می‌شوند.<br>برای هر زبان می‌توانید یکی از <strong>صداهای نصب‌شدهٔ سیستم</strong> را انتخاب کنید یا یکی از مدل‌های صوتی آفلاین را دانلود کنید: <strong>tiny-ava v2</strong> با سه صدای <strong>پریسا</strong> و <strong>مانا</strong> (فارسی زنانه) و <strong>مایا</strong> (انگلیسی آمریکایی زنانه) — و <strong>Cilla Mini</strong> فقط برای فارسی با سه صدای <strong>پریسا</strong> و <strong>زنانه ۱</strong> و <strong>مردانه ۲</strong>. هر دو مدل کاملاً آفلاین روی دستگاه اجرا می‌شوند و فقط با کلیک شما دانلود می‌شوند. مدل tiny-ava اثر Mehdi Allahyari / OncillaAI با مجوز CC BY 4.0 است. مدل Cilla Mini از <bdi dir="ltr">mehdi-hf/cilla-mini</bdi> با مجوز CC BY-NC 4.0 (فقط استفادهٔ غیرتجاری) است و با موتور Phonon اجرا می‌شود؛ واژه‌های انگلیسی داخل متن فارسی (مثل Google یا Claude) مانند مدل tiny-ava به خط فارسی برگردانده و خوانده می‌شوند. برای متن‌های کاملاً انگلیسی از tiny-ava (مایا) یا صدای سیستم استفاده کنید. سرعت خوانش در هر دو مدل بدون تغییر لحن صدا اعمال می‌شود.</p>
         </section>
 
         <section class="card">

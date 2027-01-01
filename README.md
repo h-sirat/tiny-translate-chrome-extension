@@ -11,6 +11,7 @@
 <p align="center">
   <img alt="Manifest V3" src="https://img.shields.io/badge/Manifest-V3-2563eb?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white">
   <img alt="Chrome 116+" src="https://img.shields.io/badge/Chrome-116+-0ea5e9?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white">
+  <img alt="Firefox 115+" src="https://img.shields.io/badge/Firefox-115+-ff7139?style=for-the-badge&amp;logo=firefoxbrowser&amp;logoColor=white">
   <img alt="100% Offline" src="https://img.shields.io/badge/100%25-Offline-0d9488?style=for-the-badge">
   <img alt="Model size: about 66 MiB" src="https://img.shields.io/badge/Model-66.4_MiB_(~66_MB)-4f46e5?style=for-the-badge">
   <img alt="License: Apache 2.0" src="https://img.shields.io/badge/License-Apache_2.0-334155?style=for-the-badge">
@@ -30,7 +31,7 @@
 
 ## فارسی
 
-**TinyTranslate** یک اکستنشن کروم (Manifest V3) با الهام از گوگل ترنسلیت است که ترجمهٔ **فارسی ↔ انگلیسی** را **کاملاً روی دستگاه شما و بدون اینترنت** انجام می‌دهد. موتور ترجمه، مدل متن‌باز **TinyTranslate (متعلق به تلگرام)** است که به WebAssembly کامپایل شده و بسته‌های مدل داخل خود اکستنشن قرار دارند؛ کل مدل‌های ترجمه فقط حدود **۶۶ مگابایت** (۶۶٫۴ MiB) حجم دارند و همین سبکی، ترجمهٔ آفلاین واقعی را روی هر دستگاهی ممکن می‌کند. فقط دو جهت **فارسی ← انگلیسی** و **انگلیسی ← فارسی** پشتیبانی می‌شود و زبان مبدأ به‌صورت خودکار تشخیص داده می‌شود.
+**TinyTranslate** یک اکستنشن کروم و فایرفاکس (Manifest V3) با الهام از گوگل ترنسلیت است که ترجمهٔ **فارسی ↔ انگلیسی** را **کاملاً روی دستگاه شما و بدون اینترنت** انجام می‌دهد. موتور ترجمه، مدل متن‌باز **TinyTranslate (متعلق به تلگرام)** است که به WebAssembly کامپایل شده و بسته‌های مدل داخل خود اکستنشن قرار دارند؛ کل مدل‌های ترجمه فقط حدود **۶۶ مگابایت** (۶۶٫۴ MiB) حجم دارند و همین سبکی، ترجمهٔ آفلاین واقعی را روی هر دستگاهی ممکن می‌کند. فقط دو جهت **فارسی ← انگلیسی** و **انگلیسی ← فارسی** پشتیبانی می‌شود و زبان مبدأ به‌صورت خودکار تشخیص داده می‌شود.
 
 فونت رابط کاربری و متن‌های ترجمه‌شده **وزیرمتن (Vazirmatn)** است و متن‌های ترکیبی فارسی/انگلیسی (مثل `TypeScript`، `Next.js`، اعداد، لینک‌ها و پرانتزها) با جهت‌دهی هوشمند و ایزوله‌سازی `<bdi>` نمایش داده می‌شوند.
 
@@ -88,7 +89,7 @@
 
 #### ۱. پنجرهٔ ترجمه (Popup)
 
-- باز شدن با کلیک روی آیکون اکستنشن (یا میان‌بر دلخواه از `chrome://extensions/shortcuts`).
+- باز شدن با کلیک روی آیکون اکستنشن (یا میان‌بر دلخواه از `chrome://extensions/shortcuts` در کروم، یا `about:addons` ← منوی چرخ‌دنده ⚙ در فایرفاکس).
 - تشخیص خودکار زبان مبدأ؛ در صورت نیاز می‌توانید زبان مبدأ را دستی انتخاب کنید.
 - ترجمه با دکمهٔ «ترجمه» یا `Ctrl+Enter` / `Cmd+Enter`.
 - شمارندهٔ نویسه با ارقام فارسی (حداکثر ۵٬۰۰۰ نویسه).
@@ -108,7 +109,7 @@
 - هنگام خواندن متن انتخاب‌شده، متن صفحه دست‌نخورده و ترجمه‌نشده می‌ماند؛ کلمهٔ در حال پخش در همان صفحه هایلایت می‌شود و یک نوار کوچک «در حال خوانش…» با دکمهٔ **توقف** برای قطع پخش نمایش داده می‌شود.
 - حالت **«ترجمهٔ فوری انتخاب»** (در تنظیمات): به‌محض انتخاب متن، ترجمه بدون نیاز به کلیک نمایش داده می‌شود.
 - کارت ترجمه شامل متن مبدأ، ترجمه، برچسب جهت (مثلاً «فارسی به انگلیسی»)، دکمه‌های کپی/خوانش (با نمایش کلمهٔ در حال پخش و افکت halo) و بستن (`Esc`) است و در مرزهای صفحه (viewport) جابه‌جا می‌شود تا بیرون کادر نماند.
-- میان‌بر صفحه‌کلید **`Alt+Shift+Y`** (در مک **`Option+Shift+Y`**) برای ترجمهٔ متن انتخاب‌شده و **`Alt+Shift+R`** (در مک **`Option+Shift+R`**) برای خواندن متن انتخاب‌شده (قابل تغییر در `chrome://extensions/shortcuts`).
+- میان‌بر صفحه‌کلید **`Alt+Shift+Y`** (در مک **`Option+Shift+Y`**) برای ترجمهٔ متن انتخاب‌شده و **`Alt+Shift+R`** (در مک **`Option+Shift+R`**) برای خواندن متن انتخاب‌شده (قابل تغییر در `chrome://extensions/shortcuts` کروم یا `about:addons` ← منوی چرخ‌دنده ⚙ ← **Manage Extension Shortcuts** در فایرفاکس).
 - محدودیت طول انتخاب: ۶٬۰۰۰ نویسه (با پیام فارسی مناسب).
 
 #### ۳. منوی راست‌کلیک (Context Menu)
@@ -200,6 +201,21 @@
 
 > **نکته:** صفحات وب معمولی، `http://` و `https://` بدون تنظیم اضافه کار می‌کنند. اگر می‌خواهید فایل‌های محلی (`file://`) را هم ترجمه کنید، در `chrome://extensions` → جزئیات TinyTranslate، گزینهٔ **Allow access to file URLs** را روشن کنید.
 
+#### فایرفاکس (Firefox 115 یا جدیدتر)
+
+نسخهٔ فایرفاکس از `manifest.firefox.json` ساخته می‌شود (بدون مجوز `offscreen`؛ موتور ترجمه و صوت در خود صفحهٔ پس‌زمینه اجرا می‌شوند). برای ساخت پوشهٔ آماده و فایل zip مخصوص AMO:
+
+```bash
+node scripts/build-firefox.mjs
+```
+
+خروجی، پوشهٔ `dist/firefox/` و فایل `dist/tiny-translate-firefox-v<version>.zip` است.
+
+1. **نصب موقت (توسعه):** در فایرفاکس به `about:debugging#/runtime/this-firefox` بروید، روی **Load Temporary Add-on…** کلیک کنید و `dist/firefox/manifest.json` را انتخاب کنید. با بستن فایرفاکس این نصب از بین می‌رود.
+2. **نصب دائمی:** فایل zip ساخته‌شده را در [addons.mozilla.org](https://addons.mozilla.org/developers/) (AMO) بارگذاری و امضا کنید و نسخهٔ امضاشده را نصب کنید.
+
+> **نکته:** در فایرفاکس نشانی `chrome://extensions/shortcuts` وجود ندارد؛ میان‌برها را از `about:addons` ← منوی چرخ‌دنده (⚙) ← **Manage Extension Shortcuts** تغییر دهید (دکمهٔ «تغییر میان‌برها» در صفحهٔ تنظیمات نشانی `about:addons` را کپی و مسیر را نشان می‌دهد، چون فایرفاکس اجازهٔ باز کردن مستقیم صفحه‌های `about:` را به اکستنشن نمی‌دهد). صفحه‌های داخلی فایرفاکس (`about:` و `moz-extension://`) قابل ترجمه نیستند.
+
 #### امتحان با صفحه‌های آزمایشی
 
 در پوشهٔ `tests/fixtures` دو صفحهٔ آماده با محتوای ترکیبی فارسی/انگلیسی، لینک، کد، تصویر، لیست و نقل‌قول وجود دارد:
@@ -243,7 +259,7 @@ python3 -m http.server 8000
 | `activeTab` + `host_permissions: <all_urls>` | ترجمهٔ صفحه و نمایش دکمهٔ انتخاب روی هر سایتی که کاربر باز می‌کند |
 | `scripting` | تزریق اسکریپت محتوا و CSS فونت وزیرمتن در برگه‌هایی که پیش از نصب اکستنشن باز بوده‌اند، و ترجمهٔ صفحه از داخل پنجرهٔ ترجمه |
 | `contextMenus` | افزودن زیرمنوی TinyTranslate به منوی راست‌کلیک |
-| `offscreen` | اجرای پایدار موتور WebAssembly در یک سند Offscreen (چون Service Worker کروم به DOM/Worker پایدار دسترسی محدود دارد) |
+| `offscreen` | اجرای پایدار موتور WebAssembly در یک سند Offscreen (چون Service Worker کروم به DOM/Worker پایدار دسترسی محدود دارد)؛ فقط کروم — در مانیفست فایرفاکس حذف شده است |
 | `storage` | ذخیرهٔ تنظیمات (`storage.sync`) و تاریخچهٔ ۳۰ ترجمهٔ آخر (`storage.local`) |
 | `clipboardWrite` | دکمهٔ کپی در پنجرهٔ ترجمه و کارت انتخاب |
 
@@ -278,11 +294,14 @@ flowchart LR
 4. در ترجمهٔ صفحه، عناصر درون‌خطی به HTML ساده با تگ‌های مجاز (`b`، `i`، `u`، `s`، `a`) تبدیل و عناصر اتمی (تصویر، آیکون، کد و …) با نشانگر `<emoji doc-id="ttN">` ماسک می‌شوند؛ خروجی پس از پاک‌سازی (allowlist تگ‌ها و بررسی پروتکل `href`) دوباره در صفحه جای‌گذاری می‌شود.
 5. `shared/bidi.js` متن‌های ترکیبی را به قطعه‌های هم‌جهت تقسیم می‌کند و قطعه‌های مخالف جهت غالب را در `<bdi dir="ltr|rtl" lang="en|fa">` قرار می‌دهد تا فاصله‌ها، علامت‌ها و ترتیب خواندن درست بمانند.
 6. `shared/layout-mirror.js` پیش از اولین تغییر جهت، مقادیر محاسبه‌شدهٔ فاصله‌ها/آفست‌های فیزیکی همهٔ عناصر را ذخیره می‌کند و بعد فقط برای عناصری که جهت مؤثرشان عوض شده، معادل آینه‌ای (`left↔right`) را به‌صورت استایل درون‌خطی اعمال می‌کند؛ هنگام بازگردانی، استایل اصلی عناصر برمی‌گردد.
+7. **فایرفاکس:** فایرفاکس API سند Offscreen را ندارد؛ `manifest.firefox.json` همان اسکریپت‌ها را به‌صورت `background.scripts` (به ترتیب `shared/bidi.js`، `shared/common.js`، `shared/engine-pool.js`، `offscreen/offscreen.js`، `background/service-worker.js`) در صفحهٔ پس‌زمینه بارگذاری می‌کند و `callEngine` به‌جای پیام‌رسانی به Offscreen، مستقیم `TTEngineHost.handle()` را صدا می‌زند. استخر Workerها و `AudioContext` خوانش صوتی در همان صفحهٔ پس‌زمینه (Event Page) قرار دارند.
 
 ### 📁 ساختار پروژه
 
 ```text
-manifest.json                  تنظیمات اکستنشن (MV3)
+manifest.json                  تنظیمات اکستنشن کروم (MV3)
+manifest.firefox.json          تنظیمات نسخهٔ فایرفاکس (MV3؛ background.scripts به‌جای service worker و بدون offscreen)
+scripts/build-firefox.mjs      ساخت پوشهٔ آمادهٔ dist/firefox و zip مخصوص AMO (بدون وابستگی، فقط Node)
 background/service-worker.js   منوها، میان‌برها، مسیریابی پیام‌ها، تزریق CSS فونت و اسکریپت
 offscreen/offscreen.{html,js}  میزبان سند Offscreen و ترجمه/صوت (استخر Workerهای موتور)
 shared/engine-pool.js         استخر تنبل Workerها برای اجرای موازی ترجمه‌ها (مشترک بین Offscreen و پیش‌نمایش)
@@ -323,15 +342,16 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 | `tests/engine-pool-test.html` | همان روش | ساخت تنبل Workerها، اجرای موازی ترجمه‌ها و پل پیام‌رسانی Offscreen (با شبیه‌سازی `chrome.runtime`) |
 | `tests/fixtures/page-fa.html` و `page-en.html` | بخش «امتحان با صفحه‌های آزمایشی» | ترجمهٔ کل صفحه، حفظ لینک/کد/تصویر، چیدمان RTL/LTR و بازگردانی |
 | `tests/preview/build.mjs` | `node tests/preview/build.mjs` از ریشهٔ پروژه | ساخت چهار صفحهٔ پیش‌نمایش (`preview-popup.html`، `preview-options.html`، `preview-page-fa.html`، `preview-page-en.html`) از روی سورس واقعی؛ همین صفحه‌ها برای تولید تصاویر `docs/screenshots` و `docs/assets` استفاده شده‌اند |
+| `scripts/build-firefox.mjs` + `npx --yes web-ext lint -s dist/firefox` | از ریشهٔ پروژه | ساخت بستهٔ فایرفاکس (`dist/firefox` و zip) و بررسی مانیفست و APIها با web-ext lint |
 
 ### ⚠️ محدودیت‌ها و نکات
 
 - فقط **فارسی ↔ انگلیسی** پشتیبانی می‌شود؛ متن‌های بدون حرف فارسی/انگلیسی (اعداد محض، سیریلیک، عربیِ بدون حروف مشترک و …) قابل ترجمه نیستند و پیام راهنما نمایش داده می‌شود.
 - این یک مدل کوچک روی دستگاه است؛ کیفیت ترجمه برای جمله‌های روزمره و کوتاه خوب است، اما برای متون تخصصی یا بسیار طولانی ممکن است به‌اندازهٔ مدل‌های ابری روان نباشد. ترجمه‌های طولانی چند ثانیه طول می‌کشد (مدل **TinyTranslate (متعلق به تلگرام)** روی CPU اجرا می‌شود).
 - سقف طول متن در پنجرهٔ ترجمه ۵٬۰۰۰ نویسه و در انتخاب متن ۶٬۰۰۰ نویسه است.
-- صفحه‌های داخلی مرورگر (`chrome://…`)، فروشگاه افزونه‌ها و برخی صفحه‌های محافظت‌شده قابل ترجمه نیستند؛ در این موارد پیام فارسی مناسب نشان داده می‌شود.
+- صفحه‌های داخلی مرورگر (در کروم `chrome://…` و در فایرفاکس `about:…` و `moz-extension://…`)، فروشگاه افزونه‌ها و برخی صفحه‌های محافظت‌شده قابل ترجمه نیستند؛ در این موارد پیام فارسی مناسب نشان داده می‌شود.
 - محتوایی که پس از ترجمه به‌صورت پویا به صفحه اضافه شود (مثلاً اسکرول بی‌نهایت) خودکار ترجمه نمی‌شود؛ کافی است دوباره ترجمهٔ صفحه را اجرا کنید.
-- سند Offscreen و Workerها بعد از بی‌کاری طولانی ممکن است توسط کروم بسته شوند؛ درخواست بعدی به‌صورت خودکار آن‌ها را دوباره ایجاد و مدل را بارگذاری می‌کند (بار اول چند ثانیه). هر Worker استخر نسخهٔ خودش از مدل را در حافظهٔ رم نگه می‌دارد؛ به همین دلیل تعداد Workerها حداکثر ۴ است و روی دستگاه‌های کم‌حافظه (≤ ۴ گیگابایت) به ۲ و (≤ ۲ گیگابایت) به ۱ کاهش می‌یابد.
+- سند Offscreen و Workerها بعد از بی‌کاری طولانی ممکن است توسط کروم بسته شوند؛ درخواست بعدی به‌صورت خودکار آن‌ها را دوباره ایجاد و مدل را بارگذاری می‌کند (بار اول چند ثانیه). در فایرفاکس نیز صفحهٔ پس‌زمینه (Event Page) پس از مدتی بی‌کاری تخلیه می‌شود، بنابراین اولین ترجمه پس از یک وقفه مدل را از نو بارگذاری می‌کند. هر Worker استخر نسخهٔ خودش از مدل را در حافظهٔ رم نگه می‌دارد؛ به همین دلیل تعداد Workerها حداکثر ۴ است و روی دستگاه‌های کم‌حافظه (≤ ۴ گیگابایت) به ۲ و (≤ ۲ گیگابایت) به ۱ کاهش می‌یابد.
 - در صفحه‌های دارای iframe، ترجمهٔ صفحه از فریم اصلی فعال می‌شود و اسکریپت محتوا در همهٔ فریم‌ها برای انتخاب متن و منوی راست‌کلیک حاضر است.
 - مدل‌های صوتی tiny-ava v2 (حدود ۴۶ مگابایت) و Cilla Mini (حدود ۱۰۸ مگابایت) به‌صورت پیش‌فرض همراه اکستنشن نیستند و فقط در صورت دانلود اختیاری فعال می‌شوند. Cilla Mini فقط زبان فارسی را می‌خواند؛ واژه‌های انگلیسی داخل متن فارسی در آن هم مانند tiny-ava به خط فارسی برگردانده و خوانده می‌شوند، اما برای متن‌های کاملاً انگلیسی از tiny-ava (مایا) یا صدای سیستم استفاده کنید.
 
@@ -353,7 +373,7 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 
 ## English
 
-**TinyTranslate** is a Chrome extension (Manifest V3) inspired by Google Translate that translates **Persian ↔ English** **entirely on your device, with no internet connection**. The translation engine is the open-source **TinyTranslate model (owned by Telegram)**, compiled to WebAssembly, with all model packs bundled inside the extension. The translation models weigh only about **66 MB** (66.4 MiB) in total — small enough to make true offline translation possible on any machine. Only **Persian → English** and **English → Persian** are supported, and the source language is detected automatically.
+**TinyTranslate** is a Chrome and Firefox extension (Manifest V3) inspired by Google Translate that translates **Persian ↔ English** **entirely on your device, with no internet connection**. The translation engine is the open-source **TinyTranslate model (owned by Telegram)**, compiled to WebAssembly, with all model packs bundled inside the extension. The translation models weigh only about **66 MB** (66.4 MiB) in total — small enough to make true offline translation possible on any machine. Only **Persian → English** and **English → Persian** are supported, and the source language is detected automatically.
 
 The UI and translated text use the **Vazirmatn** font, and mixed Persian/English text (such as `TypeScript`, `Next.js`, numbers, links and parentheses) is rendered with proper directionality and `<bdi>` isolation.
 
@@ -411,7 +431,7 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
 
 #### 1. Translation popup
 
-- Open it from the toolbar icon (or bind your own shortcut at `chrome://extensions/shortcuts`).
+- Open it from the toolbar icon (or bind your own shortcut at `chrome://extensions/shortcuts` in Chrome, or in `about:addons` → gear menu ⚙ in Firefox).
 - Automatic source-language detection, with manual override when needed.
 - Translate with the **Translate** button or `Ctrl+Enter` / `Cmd+Enter`.
 - Character counter (Persian digits, 5,000 characters max).
@@ -431,7 +451,7 @@ The UI and translated text use the **Vazirmatn** font, and mixed Persian/English
 - While reading a selection, the page stays untouched and untranslated; the word being spoken is highlighted in place and a small “Reading…” bar with a **Stop** button appears.
 - **Instant selection translation** (in Options): show the translation as soon as text is selected, with no click required.
 - The translation card shows the source text, the translation, a direction badge (e.g. “Persian to English”), copy/read buttons (with word highlighting and the halo effect) and a close button (`Esc`); it is clamped to the viewport so it never leaves the screen.
-- Keyboard shortcuts: **`Alt+Shift+Y`** (`Option+Shift+Y` on macOS) translates the selection, **`Alt+Shift+R`** (`Option+Shift+R` on macOS) reads it aloud — customizable at `chrome://extensions/shortcuts`.
+- Keyboard shortcuts: **`Alt+Shift+Y`** (`Option+Shift+Y` on macOS) translates the selection, **`Alt+Shift+R`** (`Option+Shift+R` on macOS) reads it aloud — customizable at `chrome://extensions/shortcuts` in Chrome or **Manage Extension Shortcuts** under the gear menu ⚙ in `about:addons` in Firefox.
 - Selection length limit: 6,000 characters (with a clear Persian message).
 
 #### 3. Context menu
@@ -523,6 +543,21 @@ The first time you open the popup, the offline engine (WASM and the **TinyTransl
 
 > **Note:** regular `http://` and `https://` pages work out of the box. To translate local `file://` pages as well, open `chrome://extensions` → TinyTranslate details and enable **Allow access to file URLs**.
 
+#### Firefox (Firefox 115 or newer)
+
+The Firefox build is generated from `manifest.firefox.json` (no `offscreen` permission; the engine and read-aloud run in the background page itself). To build the ready-to-load folder and the AMO zip:
+
+```bash
+node scripts/build-firefox.mjs
+```
+
+This writes `dist/firefox/` and `dist/tiny-translate-firefox-v<version>.zip`.
+
+1. **Temporary install (development):** open `about:debugging#/runtime/this-firefox` in Firefox, click **Load Temporary Add-on…** and pick `dist/firefox/manifest.json`. The extension is removed when Firefox closes.
+2. **Permanent install:** upload the generated zip to [addons.mozilla.org](https://addons.mozilla.org/developers/) (AMO), get it signed and install the signed build.
+
+> **Note:** Firefox has no `chrome://extensions/shortcuts` page; change shortcuts in `about:addons` → gear menu (⚙) → **Manage Extension Shortcuts** (the “Change shortcuts” button on the Options page copies the `about:addons` address and shows the path, since Firefox does not let extensions open `about:` pages directly). Firefox-internal pages (`about:` and `moz-extension://`) cannot be translated.
+
 #### Try the bundled test pages
 
 `tests/fixtures` contains two ready-made pages with mixed Persian/English content, links, code, images, lists and quotes:
@@ -566,7 +601,7 @@ Then open in Chrome:
 | `activeTab` + `host_permissions: <all_urls>` | Translate pages and show the selection buttons on any site you open |
 | `scripting` | Inject the content script and Vazirmatn font CSS into tabs opened before installation, and translate the page from the popup |
 | `contextMenus` | Add the TinyTranslate submenu to the right-click menu |
-| `offscreen` | Keep the WebAssembly engine alive in an Offscreen document (Chrome service workers have limited DOM/Worker access) |
+| `offscreen` | Keep the WebAssembly engine alive in an Offscreen document (Chrome service workers have limited DOM/Worker access); Chrome only — removed from the Firefox manifest |
 | `storage` | Save settings (`storage.sync`) and the last 30 translations (`storage.local`) |
 | `clipboardWrite` | Copy buttons in the popup and the selection card |
 
@@ -601,11 +636,14 @@ flowchart LR
 4. For page translation, inline markup is reduced to simple HTML with an allowlist of tags (`b`, `i`, `u`, `s`, `a`), and atomic elements (images, icons, code, …) are masked as `<emoji doc-id="ttN">`. The output is sanitized (tag allowlist and `href` protocol check) before being placed back into the page.
 5. `shared/bidi.js` splits mixed-direction text into same-direction runs and wraps runs that oppose the dominant direction in `<bdi dir="ltr|rtl" lang="en|fa">`, keeping spaces, punctuation and reading order correct.
 6. `shared/layout-mirror.js` snapshots the computed physical spacing/offsets of all elements before the first direction change, then applies mirrored equivalents (`left↔right`) as inline styles only to elements whose effective direction changed; restoring the page puts the original inline styles back.
+7. **Firefox:** Firefox has no offscreen document API, so `manifest.firefox.json` loads the same scripts as `background.scripts` (in order: `shared/bidi.js`, `shared/common.js`, `shared/engine-pool.js`, `offscreen/offscreen.js`, `background/service-worker.js`) in the background page, and `callEngine` calls `TTEngineHost.handle()` directly instead of messaging an offscreen document. The worker pool and the read-aloud `AudioContext` live in that background event page.
 
 ### 📁 Project structure
 
 ```text
-manifest.json                  Extension manifest (MV3)
+manifest.json                  Extension manifest for Chrome (MV3)
+manifest.firefox.json          Firefox manifest (MV3; background.scripts instead of a service worker, no offscreen)
+scripts/build-firefox.mjs      Builds dist/firefox and the AMO zip (dependency-free, Node only)
 background/service-worker.js   Context menus, shortcuts, message routing, font CSS & script injection
 offscreen/offscreen.{html,js}  Offscreen document host for translation/speech (engine worker pool)
 shared/engine-pool.js         Lazy worker pool for parallel translations (shared by offscreen & preview)
@@ -646,15 +684,16 @@ LICENSE-tinytranslate.txt      Apache 2.0 license of the TinyTranslate engine (o
 | `tests/engine-pool-test.html` | Same | Lazy worker creation, parallel translations and the offscreen message bridge (with a mocked `chrome.runtime`) |
 | `tests/fixtures/page-fa.html`, `page-en.html` | See “Try the bundled test pages” | Full-page translation, link/code/image preservation, RTL/LTR layout and restore |
 | `tests/preview/build.mjs` | `node tests/preview/build.mjs` from the project root | Builds four preview pages (`preview-popup.html`, `preview-options.html`, `preview-page-fa.html`, `preview-page-en.html`) from the real sources — these were used to generate `docs/screenshots` and `docs/assets` |
+| `scripts/build-firefox.mjs` + `npx --yes web-ext lint -s dist/firefox` | From the project root | Builds the Firefox package (`dist/firefox` and zip) and checks the manifest and APIs with web-ext lint |
 
 ### ⚠️ Limitations
 
 - Only **Persian ↔ English** is supported. Text with no Persian/English letters (digits only, Cyrillic, Arabic without shared letters, …) is not translatable and shows a guidance message.
 - This is a small on-device model: everyday, short sentences translate well, but very long or highly technical text may not be as fluent as large cloud models. Long translations take a few seconds (the **TinyTranslate model (owned by Telegram)** runs on CPU).
 - Text limits: 5,000 characters in the popup, 6,000 characters for selection translation.
-- Browser-internal pages (`chrome://…`), the Web Store and some protected pages cannot be translated; a clear Persian message is shown instead.
+- Browser-internal pages (`chrome://…` in Chrome, `about:…` and `moz-extension://…` in Firefox), the Web Store and some protected pages cannot be translated; a clear Persian message is shown instead.
 - Content added dynamically after translation (e.g. infinite scroll) is not translated automatically — just run page translation again.
-- The offscreen document and its workers may be shut down by Chrome after long idle periods; the next request recreates them and reloads the model automatically (a few seconds on first use). Each pool worker keeps its own copy of the model in RAM, which is why the pool is capped at 4 workers and scaled down on low-memory devices (≤ 4 GB → 2, ≤ 2 GB → 1).
+- The offscreen document and its workers may be shut down by Chrome after long idle periods; the next request recreates them and reloads the model automatically (a few seconds on first use). In Firefox the background event page is likewise unloaded after idle, so the first translation after a pause cold-starts the model again. Each pool worker keeps its own copy of the model in RAM, which is why the pool is capped at 4 workers and scaled down on low-memory devices (≤ 4 GB → 2, ≤ 2 GB → 1).
 - On pages with iframes, page translation starts from the top frame, while the content script runs in every frame for selection and the context menu.
 - The optional tiny-ava v2 (~46 MB) and Cilla Mini (~108 MB) voice models are not bundled and only activate after an explicit download. Cilla Mini speaks Persian only; English words inside Persian text are transliterated into Persian script and read aloud (like tiny-ava), but for fully English text use tiny-ava (Maya) or a system voice.
 

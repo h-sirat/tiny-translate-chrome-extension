@@ -10,9 +10,17 @@
  */
 'use strict';
 
-importScripts(chrome.runtime.getURL('shared/bidi.js'), chrome.runtime.getURL('shared/common.js'));
+// In Chrome this file runs as an MV3 service worker and loads its helpers with
+// importScripts().  In Firefox/Safari it runs as a background page script whose
+// manifest lists those helpers (bidi, common, engine-pool, offscreen) first.
+if (typeof importScripts === 'function') {
+  importScripts(chrome.runtime.getURL('shared/bidi.js'), chrome.runtime.getURL('shared/common.js'));
+}
 
 const OFFSCREEN_PATH = 'offscreen/offscreen.html';
+// Only Chromium exposes the offscreen API; Firefox/Safari host the engine in
+// this background page (see callEngine below).
+const HAS_OFFSCREEN = !!(chrome.offscreen && typeof chrome.offscreen.createDocument === 'function');
 const MENU_PARENT = 'tt-parent';
 const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -174,6 +182,24 @@ function isNoReceiverError(err) {
 }
 
 async function callEngine(payload) {
+  if (!HAS_OFFSCREEN) {
+    // Firefox/Safari background page: offscreen.js is loaded as a background
+    // script and exposes handle() as TTEngineHost, so call it directly instead
+    // of round-tripping a message through an offscreen document.
+    const host = globalThis.TTEngineHost;
+    if (!host || typeof host.handle !== 'function') {
+      return { ok: false, error: 'موتور ترجمه در دسترس نیست.' };
+    }
+    try {
+      const res = await host.handle(Object.assign({}, payload));
+      const out = Object.assign({}, res);
+      delete out.type;
+      delete out.id;
+      return Object.assign({ ok: true }, out);
+    } catch (err) {
+      return { ok: false, error: String((err && err.message) || err || 'خطای موتور ترجمه') };
+    }
+  }
   let lastErr = null;
   for (let attempt = 0; attempt < 40; attempt++) {
     try {

@@ -475,6 +475,10 @@ async function handle(msg) {
   }
 }
 
+// Exposed so browsers without the offscreen API (Firefox, Safari) can host the
+// engine directly in the background page and call handle() without messaging.
+globalThis.TTEngineHost = { handle };
+
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   if (!msg || msg.target !== 'offscreen') return undefined;
   handle(msg)

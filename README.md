@@ -187,11 +187,21 @@
 
 ### 🚀 نصب و اجرا
 
+**سه نسخه در هر Release گیت‌هاب منتشر می‌شود** (Chrome، Firefox و Safari). فایل مناسب مرورگر خود را از [بخش Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) دانلود کنید:
+
+| مرورگر | فایل Release | وضعیت / روش نصب |
+| --- | --- | --- |
+| **Chrome / Edge ۱۱۶+** | `tiny-translate-chrome-v<version>.zip` | ✅ پیشنهادی — اکسترکت + `Load unpacked` (پایین) |
+| **Firefox ۱۱۵+** | `tiny-translate-firefox-v<version>.xpi` (اگر موجود باشد؛ وگرنه `.zip`) | ✅ پیشنهادی — xpi امضاشده را در فایرفاکس باز و Add کنید (بخش فایرفاکس پایین). اگر فقط zip بود، امضا نشده است. |
+| **Safari (macOS، آزمایشی)** | `tiny-translate-safari-v<version>.zip` | ⚠️ آزمایشی و بدون حساب Apple Developer — راهنمای گام‌به‌گام: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) و بخش سافاری پایین |
+
+#### 🟢 کروم / Edge (Chrome 116+)
+
 **پیش‌نیاز:** Google Chrome نسخهٔ ۱۱۶ یا جدیدتر (یا مرورگرهای سازگار با Manifest V3 مثل Edge).
 
-**دانلود:** [آخرین نسخهٔ منتشرشده (فایل zip)](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) را از بخش Releases بگیرید.
+**دانلود:** فایل `tiny-translate-chrome-v<version>.zip` را از [بخش Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) بگیرید.
 
-1. اکستنشن را از حالت فشرده خارج کنید (پوشه‌ای که `manifest.json` در آن است).
+1. اکستنشن را در یک پوشهٔ دائمی از حالت فشرده خارج کنید (پوشه‌ای که `manifest.json` در آن است).
 2. در کروم به آدرس `chrome://extensions` بروید.
 3. کلید **Developer mode** (حالت توسعه‌دهنده) را روشن کنید.
 4. روی **Load unpacked** کلیک کنید و پوشهٔ اکستنشن (همین پوشه) را انتخاب کنید.
@@ -203,7 +213,9 @@
 
 #### فایرفاکس (Firefox 115 یا جدیدتر)
 
-نسخهٔ فایرفاکس از `manifest.firefox.json` ساخته می‌شود (بدون مجوز `offscreen`؛ موتور ترجمه و صوت در خود صفحهٔ پس‌زمینه اجرا می‌شوند). برای ساخت پوشهٔ آماده و فایل zip مخصوص AMO:
+**نصب از Release گیت‌هاب (کد آماده):** فایل `tiny-translate-firefox-v<version>.xpi` را از Releases دانلود کنید، در فایرفاکس بازش کنید و **Add** را بزنید (نصب دائمی). اگر در Assets فقط فایل `.zip` باشد، یعنی کلیدهای AMO در Secrets تنظیم نشده‌اند و بسته امضاشده نیست؛ در آن صورت یا از نصب موقت `about:debugging` استفاده کنید یا zip را در [addons.mozilla.org](https://addons.mozilla.org/developers/) امضا کنید.
+
+**ساخت از سورس:** نسخهٔ فایرفاکس از `manifest.firefox.json` ساخته می‌شود (بدون مجوز `offscreen`؛ موتور ترجمه و صوت در خود صفحهٔ پس‌زمینه اجرا می‌شوند). برای ساخت پوشهٔ آماده و فایل zip مخصوص AMO:
 
 ```bash
 node scripts/build-firefox.mjs
@@ -212,15 +224,26 @@ node scripts/build-firefox.mjs
 خروجی، پوشهٔ `dist/firefox/` و فایل `dist/tiny-translate-firefox-v<version>.zip` است.
 
 1. **نصب موقت (توسعه):** در فایرفاکس به `about:debugging#/runtime/this-firefox` بروید، روی **Load Temporary Add-on…** کلیک کنید و `dist/firefox/manifest.json` را انتخاب کنید. با بستن فایرفاکس این نصب از بین می‌رود.
-2. **نصب دائمی:** فایل zip ساخته‌شده را در [addons.mozilla.org](https://addons.mozilla.org/developers/) (AMO) بارگذاری و امضا کنید و نسخهٔ امضاشده را نصب کنید.
+2. **نصب دائمی:** فایل xpi امضاشده (خروجی `web-ext sign` یا Asset همین Release) را در فایرفاکس باز کنید و **Add** را بزنید؛ یا zip ساخته‌شده را در AMO بارگذاری و امضا کنید.
 
 > **نکته:** در فایرفاکس نشانی `chrome://extensions/shortcuts` وجود ندارد؛ میان‌برها را از `about:addons` ← منوی چرخ‌دنده (⚙) ← **Manage Extension Shortcuts** تغییر دهید (دکمهٔ «تغییر میان‌برها» در صفحهٔ تنظیمات نشانی `about:addons` را کپی و مسیر را نشان می‌دهد، چون فایرفاکس اجازهٔ باز کردن مستقیم صفحه‌های `about:` را به اکستنشن نمی‌دهد). صفحه‌های داخلی فایرفاکس (`about:` و `moz-extension://`) قابل ترجمه نیستند.
 
-#### 🍎 ساخت و اجرا در سافاری (macOS)
+#### 🍎 نصب و اجرا در سافاری (macOS) — آزمایشی، بدون حساب Apple Developer
 
-نسخهٔ سافاری فقط روی **macOS** پشتیبانی می‌شود (از iOS پشتیبانی نمی‌شود) و از همان کد و بدون وابستگی اضافه، از روی `manifest.safari.json` ساخته می‌شود: مجوز `offscreen` حذف شده، `background.service_worker` به `background.scripts` تبدیل شده (موتور ترجمه و صوت مستقیم در صفحهٔ پس‌زمینه اجرا می‌شود) و CSP با `'wasm-unsafe-eval'` بدون تغییر مانده است. فایل `manifest.json` اصلی همچنان مخصوص کروم است.
+> ⚠️ این نسخه فقط ad-hoc امضا شده و notarized نیست؛ Gatekeeper در اولین اجرا هشدار می‌دهد و سافاری افزونه را فقط با حالت توسعه‌دهنده می‌پذیرد. برای کاربران فنی مناسب است؛ در غیر این صورت از نسخهٔ کروم یا فایرفاکس استفاده کنید. راهنمای کامل و عیب‌یابی: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) (همین راهنما به‌صورت `INSTALL-SAFARI.md` داخل zip نسخهٔ سافاری هم هست).
 
-**پیش‌نیاز:** macOS، Xcode (شامل `xcrun safari-web-extension-converter` و `xcodebuild`) و Node.js.
+**نصب از Release گیت‌هاب:**
+1. فایل `tiny-translate-safari-v<version>.zip` را از Releases دانلود و اکسترکت کنید (`TinyTranslate.app` + راهنما).
+2. `TinyTranslate.app` را به پوشهٔ **Applications** بکشید.
+3. اولین اجرا: در Finder روی برنامه راست‌کلیک → **Open** → دوباره **Open**. اگر پیام «damaged / cannot be verified» دیدید، در Terminal اجرا کنید: `xattr -dr com.apple.quarantine /Applications/TinyTranslate.app` و دوباره برنامه را باز کنید (پنجرهٔ اپ که یک بار باز شد کافی است).
+4. در سافاری: **Settings (⌘,) → Advanced** → **Show features for web developer tools** (یا Show Develop menu) را روشن کنید.
+5. **Settings → Developer** (یا منوی **Develop**) → **Allow Unsigned Extensions** را روشن کنید. ⚠️ این گزینه بعد از هر بار بستن کامل و باز کردن مجدد سافاری باید **دوباره** روشن شود.
+6. **Settings → Extensions** → **TinyTranslate** را فعال کنید و Website access را روی **Allow on Every Website** (یا سایت‌های دلخواه) بگذارید.
+7. آیکون را از راست‌کلیک روی نوار ابزار → **Customize Toolbar…** اضافه کنید.
+
+**ساخت از سورس:** نسخهٔ سافاری فقط روی **macOS** پشتیبانی می‌شود (از iOS پشتیبانی نمی‌شود) و از همان کد و بدون وابستگی اضافه، از روی `manifest.safari.json` ساخته می‌شود: مجوز `offscreen` حذف شده، `background.service_worker` به `background.scripts` تبدیل شده (موتور ترجمه و صوت مستقیم در صفحهٔ پس‌زمینه اجرا می‌شود) و CSP با `'wasm-unsafe-eval'` بدون تغییر مانده است. فایل `manifest.json` اصلی همچنان مخصوص کروم است.
+
+**پیش‌نیاز ساخت:** macOS، Xcode (شامل `xcrun safari-web-extension-converter` و `xcodebuild`) و Node.js.
 
 ```bash
 node scripts/build-safari.mjs            # فقط ساخت dist/safari از manifest.safari.json
@@ -230,13 +253,12 @@ node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebu
 
 خروجی `--build` برنامه‌ای با امضای ad-hoc («Sign to Run Locally») در `build/safari-derived/Build/Products/Release/TinyTranslate.app` است؛ چون entitlementهای App Sandbox حفظ می‌شوند، Safari افزونه را می‌شناسد. پوشه‌های `dist/` و `build/` در git نادیده گرفته می‌شوند.
 
-**اجرای آزمایشی روی مک:**
+**اجرای آزمایشی با Xcode (توسعه):**
 
 1. پروژهٔ Xcode را باز کنید (`build/safari-xcode/TinyTranslate/TinyTranslate.xcodeproj`) و Run بزنید، یا برنامهٔ ساخته‌شده را یک بار اجرا کنید تا سافاری اکستنشن را بشناسد.
-2. در سافاری منوی **Develop** را نمایش دهید (Safari › Settings › Advanced) و **Develop › Allow Unsigned Extensions** را انتخاب کنید (در نسخه‌های جدید: Safari › Settings › Developer). این اجازه پس از هر بار اجرای مجدد سافاری باید دوباره داده شود.
-3. در Safari › Settings › Extensions گزینهٔ **TinyTranslate** را فعال کنید و در بخش دسترسی وب‌سایت‌ها اجازهٔ دسترسی به همهٔ سایت‌ها (یا سایت‌های موردنظر) را بدهید.
+2. مراحل ۴ تا ۷ بالا (Allow Unsigned Extensions، فعال‌سازی افزونه و دسترسی وب‌سایت) را انجام دهید.
 
-**توزیع:** انتشار عمومی (بیرون از حالت توسعه) نیاز به امضا، notarization و توزیع از App Store یا Developer ID دارد که مستلزم عضویت در **Apple Developer Program** است؛ خروجی با امضای ad-hoc این اسکریپت فقط برای آزمایش محلی است.
+**توزیع:** انتشار عمومیِ بدون هشدار (بیرون از حالت توسعه) نیاز به امضا، notarization و توزیع از App Store یا Developer ID دارد که مستلزم عضویت در **Apple Developer Program** است. نسخهٔ منتشرشده در GitHub با امضای ad-hoc فقط برای آزمایش است و کاربر باید مراحل بالا را انجام دهد.
 
 **محدودیت‌های نسخهٔ سافاری:**
 
@@ -379,6 +401,21 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 | `tests/fixtures/page-fa.html` و `page-en.html` | بخش «امتحان با صفحه‌های آزمایشی» | ترجمهٔ کل صفحه، حفظ لینک/کد/تصویر، چیدمان RTL/LTR و بازگردانی |
 | `tests/preview/build.mjs` | `node tests/preview/build.mjs` از ریشهٔ پروژه | ساخت چهار صفحهٔ پیش‌نمایش (`preview-popup.html`، `preview-options.html`، `preview-page-fa.html`، `preview-page-en.html`) از روی سورس واقعی؛ همین صفحه‌ها برای تولید تصاویر `docs/screenshots` و `docs/assets` استفاده شده‌اند |
 | `scripts/build-firefox.mjs` + `npx --yes web-ext lint -s dist/firefox` | از ریشهٔ پروژه | ساخت بستهٔ فایرفاکس (`dist/firefox` و zip) و بررسی مانیفست و APIها با web-ext lint |
+
+### 📦 انتشار خودکار (GitHub Releases)
+
+ورک‌فلو `.github/workflows/release.yml` با push کردن هر تگ `v*` (هم‌نام با نسخهٔ `manifest.json`، مثلاً `v1.0.1`) اجرا می‌شود و سه خروجی را می‌سازد و به همان Release در GitHub پیوست می‌کند:
+
+| Job | Runner | خروجی | توضیح |
+| --- | --- | --- | --- |
+| `chrome` | `ubuntu-latest` | `tiny-translate-chrome-v<version>.zip` | اکستنشن unpacked کروم |
+| `firefox` | `ubuntu-latest` | `tiny-translate-firefox-v<version>.zip` + در صورت تنظیم کلیدها `...xpi` | اگر Secretهای `WEB_EXT_API_KEY` و `WEB_EXT_API_SECRET` (کلیدهای رایگان AMO) تنظیم شده باشند، با `web-ext sign --channel unlisted` نسخهٔ امضاشدهٔ `.xpi` ساخته و پیوست می‌شود؛ وگرنه فقط zip امضانشده پیوست می‌شود و در لاگ کار هشدار می‌دهد. |
+| `safari` | `macos-latest` | `tiny-translate-safari-v<version>.zip` | شامل `TinyTranslate.app` (امضای ad-hoc، بدون notarization) + `INSTALL-SAFARI.md` |
+
+نکات:
+- **کلیدهای AMO (اختیاری اما توصیه‌شده):** از [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) → API Keys بگیرید و در GitHub → Settings → Secrets and variables → Actions با نام‌های `WEB_EXT_API_KEY` و `WEB_EXT_API_SECRET` ذخیره کنید. بدون آن‌ها نسخهٔ فایرفاکس فقط به‌صورت zip امضانشده منتشر می‌شود (نصب موقت با `about:debugging`).
+- **سافاری بدون حساب Apple Developer:** خروجی همیشه ad-hoc و آزمایشی است؛ کاربر باید مراحل [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) را انجام دهد و بعد از هر ری‌استارت سافاری **Allow Unsigned Extensions** را دوباره روشن کند.
+- متن توضیحات Release از `.github/release-notes.md` خوانده می‌شود و راهنمای نصب هر سه مرورگر را دارد.
 
 ### ⚠️ محدودیت‌ها و نکات
 
@@ -565,11 +602,21 @@ The execution engine (WASM) is tiny compared to the models:
 
 ### 🚀 Install & run
 
+**Every GitHub Release ships three builds** (Chrome, Firefox and Safari). Download the asset for your browser from [Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest):
+
+| Browser | Release asset | Status / install |
+| --- | --- | --- |
+| **Chrome / Edge 116+** | `tiny-translate-chrome-v<version>.zip` | ✅ Recommended — extract + **Load unpacked** (below) |
+| **Firefox 115+** | `tiny-translate-firefox-v<version>.xpi` (when present; otherwise `.zip`) | ✅ Recommended — open the signed XPI in Firefox and click **Add** (Firefox section below). A `.zip`-only release is unsigned. |
+| **Safari (macOS, experimental)** | `tiny-translate-safari-v<version>.zip` | ⚠️ Experimental, no Apple Developer account — step-by-step guide: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) and the Safari section below |
+
+#### 🟢 Chrome / Edge (Chrome 116+)
+
 **Requirements:** Google Chrome 116 or newer (or a Manifest V3-compatible browser such as Edge).
 
-**Download:** get the [latest release (zip file)](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) from the Releases section.
+**Download:** get `tiny-translate-chrome-v<version>.zip` from the [Releases section](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest).
 
-1. Unzip the extension (the folder containing `manifest.json`).
+1. Unzip the extension into a permanent folder (the folder containing `manifest.json`).
 2. Open `chrome://extensions` in Chrome.
 3. Enable **Developer mode**.
 4. Click **Load unpacked** and pick the extension folder.
@@ -581,7 +628,9 @@ The first time you open the popup, the offline engine (WASM and the **TinyTransl
 
 #### Firefox (Firefox 115 or newer)
 
-The Firefox build is generated from `manifest.firefox.json` (no `offscreen` permission; the engine and read-aloud run in the background page itself). To build the ready-to-load folder and the AMO zip:
+**Install from the GitHub Release (ready-made):** download `tiny-translate-firefox-v<version>.xpi` from Releases, open it in Firefox and click **Add** (permanent install). If Assets contain only the `.zip`, the AMO secrets are not configured and the package is unsigned; use the temporary `about:debugging` install or sign the zip on [addons.mozilla.org](https://addons.mozilla.org/developers/).
+
+**Build from source:** the Firefox build is generated from `manifest.firefox.json` (no `offscreen` permission; the engine and read-aloud run in the background page itself). To build the ready-to-load folder and the AMO zip:
 
 ```bash
 node scripts/build-firefox.mjs
@@ -590,15 +639,26 @@ node scripts/build-firefox.mjs
 This writes `dist/firefox/` and `dist/tiny-translate-firefox-v<version>.zip`.
 
 1. **Temporary install (development):** open `about:debugging#/runtime/this-firefox` in Firefox, click **Load Temporary Add-on…** and pick `dist/firefox/manifest.json`. The extension is removed when Firefox closes.
-2. **Permanent install:** upload the generated zip to [addons.mozilla.org](https://addons.mozilla.org/developers/) (AMO), get it signed and install the signed build.
+2. **Permanent install:** open the signed XPI (output of `web-ext sign` or the Release asset) in Firefox and click **Add**, or upload the generated zip to [addons.mozilla.org](https://addons.mozilla.org/developers/) (AMO), get it signed and install the signed build.
 
 > **Note:** Firefox has no `chrome://extensions/shortcuts` page; change shortcuts in `about:addons` → gear menu (⚙) → **Manage Extension Shortcuts** (the “Change shortcuts” button on the Options page copies the `about:addons` address and shows the path, since Firefox does not let extensions open `about:` pages directly). Firefox-internal pages (`about:` and `moz-extension://`) cannot be translated.
 
-#### 🍎 Build & run in Safari (macOS)
+#### 🍎 Install & run in Safari (macOS) — experimental, no Apple Developer account
 
-The Safari build targets **macOS only** (iOS is not supported). It uses the same runtime code with no extra dependencies and is driven by `manifest.safari.json`: the `offscreen` permission is dropped, `background.service_worker` is replaced by `background.scripts` (the background page hosts the translation and speech engine itself), and the CSP keeps `'wasm-unsafe-eval'`. The root `manifest.json` stays Chrome-only.
+> ⚠️ This build is only ad-hoc signed and not notarized; Gatekeeper warns on first launch and Safari only accepts the extension with developer mode enabled. It is intended for technical users; otherwise use the Chrome or Firefox build. Full guide and troubleshooting: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) (also shipped as `INSTALL-SAFARI.md` inside the Safari zip).
 
-**Requirements:** macOS, Xcode (for `xcrun safari-web-extension-converter` and `xcodebuild`) and Node.js.
+**Install from the GitHub Release:**
+1. Download and extract `tiny-translate-safari-v<version>.zip` from Releases (`TinyTranslate.app` + guide).
+2. Move `TinyTranslate.app` to **Applications**.
+3. First launch: right-click the app in Finder → **Open** → **Open** again. If macOS says “damaged / cannot be verified”, run `xattr -dr com.apple.quarantine /Applications/TinyTranslate.app` in Terminal and open the app again (launching it once is enough).
+4. In Safari: **Settings (⌘,) → Advanced** → enable **Show features for web developer tools** (or Show Develop menu).
+5. **Settings → Developer** (or the **Develop** menu) → enable **Allow Unsigned Extensions**. ⚠️ This must be enabled **again** after every full quit/relaunch of Safari.
+6. **Settings → Extensions** → enable **TinyTranslate** and set Website access to **Allow on Every Website** (or chosen sites).
+7. Add the toolbar icon via right-click on the toolbar → **Customize Toolbar…**.
+
+**Build from source:** the Safari build targets **macOS only** (iOS is not supported). It uses the same runtime code with no extra dependencies and is driven by `manifest.safari.json`: the `offscreen` permission is dropped, `background.service_worker` is replaced by `background.scripts` (the background page hosts the translation and speech engine itself), and the CSP keeps `'wasm-unsafe-eval'`. The root `manifest.json` stays Chrome-only.
+
+**Build requirements:** macOS, Xcode (for `xcrun safari-web-extension-converter` and `xcodebuild`) and Node.js.
 
 ```bash
 node scripts/build-safari.mjs            # assemble dist/safari from manifest.safari.json only
@@ -608,13 +668,12 @@ node scripts/build-safari.mjs --build    # + Release build with xcodebuild (ad-h
 
 `--build` produces an ad-hoc signed (“Sign to Run Locally”) app at `build/safari-derived/Build/Products/Release/TinyTranslate.app`; because the App Sandbox entitlements are preserved, Safari/pkd registers the extension. `dist/` and `build/` are gitignored.
 
-**Try it locally on a Mac:**
+**Try it locally with Xcode (development):**
 
 1. Open the generated project (`build/safari-xcode/TinyTranslate/TinyTranslate.xcodeproj`) and press Run, or launch the built app once so Safari discovers the extension.
-2. Show the **Develop** menu in Safari (Safari › Settings › Advanced) and choose **Develop › Allow Unsigned Extensions** (newer builds: Safari › Settings › Developer). This permission must be granted again after each Safari relaunch.
-3. Enable **TinyTranslate** in Safari › Settings › Extensions and allow website access (all sites or chosen sites).
+2. Follow steps 4–7 above (Allow Unsigned Extensions, enable the extension and website access).
 
-**Distribution:** shipping outside development mode requires code signing, notarization and App Store or Developer ID distribution, which needs an **Apple Developer Program** membership. The ad-hoc signed output of this script is for local testing only.
+**Distribution:** a normal warning-free install (outside developer mode) requires code signing, notarization and App Store or Developer ID distribution, which needs an **Apple Developer Program** membership. The ad-hoc signed GitHub release is for testing; users must follow the steps above.
 
 **Safari limitations:**
 
@@ -757,6 +816,21 @@ LICENSE-tinytranslate.txt      Apache 2.0 license of the TinyTranslate engine (o
 | `tests/fixtures/page-fa.html`, `page-en.html` | See “Try the bundled test pages” | Full-page translation, link/code/image preservation, RTL/LTR layout and restore |
 | `tests/preview/build.mjs` | `node tests/preview/build.mjs` from the project root | Builds four preview pages (`preview-popup.html`, `preview-options.html`, `preview-page-fa.html`, `preview-page-en.html`) from the real sources — these were used to generate `docs/screenshots` and `docs/assets` |
 | `scripts/build-firefox.mjs` + `npx --yes web-ext lint -s dist/firefox` | From the project root | Builds the Firefox package (`dist/firefox` and zip) and checks the manifest and APIs with web-ext lint |
+
+### 📦 Automated release (GitHub Releases)
+
+The `.github/workflows/release.yml` workflow runs when a `v*` tag matching the manifest version is pushed (e.g. `v1.0.1`) and attaches three builds to that GitHub Release:
+
+| Job | Runner | Output | Notes |
+| --- | --- | --- | --- |
+| `chrome` | `ubuntu-latest` | `tiny-translate-chrome-v<version>.zip` | Unpacked Chrome extension |
+| `firefox` | `ubuntu-latest` | `tiny-translate-firefox-v<version>.zip` + `...xpi` when configured | With the `WEB_EXT_API_KEY` / `WEB_EXT_API_SECRET` repository secrets (free AMO API keys), `web-ext sign --channel unlisted` produces a signed `.xpi` that is attached too; otherwise the unsigned zip is attached and the job logs a notice. |
+| `safari` | `macos-latest` | `tiny-translate-safari-v<version>.zip` | Contains `TinyTranslate.app` (ad-hoc signed, not notarized) + `INSTALL-SAFARI.md` |
+
+Notes:
+- **AMO keys (optional but recommended):** create API keys at [addons.mozilla.org/developers](https://addons.mozilla.org/developers/) and store them as GitHub → Settings → Secrets and variables → Actions secrets named `WEB_EXT_API_KEY` and `WEB_EXT_API_SECRET`. Without them the Firefox build is published as an unsigned zip only (temporary `about:debugging` install).
+- **Safari without an Apple Developer account:** the output is always ad-hoc/experimental; users must follow [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) and re-enable **Allow Unsigned Extensions** after each Safari restart.
+- Release notes come from `.github/release-notes.md` and include install instructions for all three browsers.
 
 ### ⚠️ Limitations
 

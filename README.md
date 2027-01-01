@@ -187,13 +187,13 @@
 
 ### 🚀 نصب و اجرا
 
-**سه نسخه در هر Release گیت‌هاب منتشر می‌شود** (Chrome، Firefox و Safari). فایل مناسب مرورگر خود را از [بخش Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) دانلود کنید:
+**در هر Release گیت‌هاب نسخه‌های Chrome و Firefox منتشر می‌شود** (نسخهٔ Safari فعلاً در Release قرار ندارد). فایل مناسب مرورگر خود را از [بخش Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest) دانلود کنید:
 
 | مرورگر | فایل Release | وضعیت / روش نصب |
 | --- | --- | --- |
 | **Chrome / Edge ۱۱۶+** | `tiny-translate-chrome-v<version>.zip` | ✅ پیشنهادی — اکسترکت + `Load unpacked` (پایین) |
 | **Firefox ۱۱۵+** | `tiny-translate-firefox-v<version>.xpi` (اگر موجود باشد؛ وگرنه `.zip`) | ✅ پیشنهادی — xpi امضاشده را در فایرفاکس باز و Add کنید (بخش فایرفاکس پایین). اگر فقط zip بود، امضا نشده است. |
-| **Safari (macOS، آزمایشی)** | `tiny-translate-safari-v<version>.zip` | ⚠️ آزمایشی و بدون حساب Apple Developer — راهنمای گام‌به‌گام: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) و بخش سافاری پایین |
+| **Safari (macOS، آزمایشی)** | فعلاً در Release قرار ندارد | ⚠️ ساخت محلی با `node scripts/build-safari.mjs --clean --build` — راهنما: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) |
 
 #### 🟢 کروم / Edge (Chrome 116+)
 
@@ -607,13 +607,13 @@ The execution engine (WASM) is tiny compared to the models:
 
 ### 🚀 Install & run
 
-**Every GitHub Release ships three builds** (Chrome, Firefox and Safari). Download the asset for your browser from [Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest):
+**Every GitHub Release ships the Chrome and Firefox builds** (the Safari build is not attached yet). Download the asset for your browser from [Releases](https://github.com/h-sirat/tiny-translate-chrome-extension/releases/latest):
 
 | Browser | Release asset | Status / install |
 | --- | --- | --- |
 | **Chrome / Edge 116+** | `tiny-translate-chrome-v<version>.zip` | ✅ Recommended — extract + **Load unpacked** (below) |
 | **Firefox 115+** | `tiny-translate-firefox-v<version>.xpi` (when present; otherwise `.zip`) | ✅ Recommended — open the signed XPI in Firefox and click **Add** (Firefox section below). A `.zip`-only release is unsigned. |
-| **Safari (macOS, experimental)** | `tiny-translate-safari-v<version>.zip` | ⚠️ Experimental, no Apple Developer account — step-by-step guide: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) and the Safari section below |
+| **Safari (macOS, experimental)** | Not attached to the release yet | ⚠️ Build locally with `node scripts/build-safari.mjs --clean --build` — guide: [`docs/SAFARI-INSTALL.md`](docs/SAFARI-INSTALL.md) |
 
 #### 🟢 Chrome / Edge (Chrome 116+)
 

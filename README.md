@@ -20,7 +20,7 @@
   <img alt="TinyTranslate model owned by Telegram" src="https://img.shields.io/badge/TinyTranslate_model-owned_by_Telegram-229ED9?style=for-the-badge&amp;logo=telegram&amp;logoColor=white">
   <img alt="Persian ↔ English" src="https://img.shields.io/badge/Persian_%E2%86%94_English-ff5a1f?style=for-the-badge">
   <img alt="Engine: WebAssembly" src="https://img.shields.io/badge/Engine-WebAssembly-654ff0?style=for-the-badge&amp;logo=webassembly&amp;logoColor=white">
-  <img alt="Version 1.1.0" src="https://img.shields.io/badge/Version-1.1.0-7c3aed?style=for-the-badge">
+  <img alt="Version 1.1.1" src="https://img.shields.io/badge/Version-1.1.1-7c3aed?style=for-the-badge">
 </p>
 
 <p align="center">
@@ -404,7 +404,7 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 
 ### 📦 انتشار خودکار (GitHub Releases)
 
-ورک‌فلو `.github/workflows/release.yml` با push کردن هر تگ `v*` (هم‌نام با نسخهٔ `manifest.json`، مثلاً `v1.1.0`) اجرا می‌شود و سه خروجی را می‌سازد و به همان Release در GitHub پیوست می‌کند:
+ورک‌فلو `.github/workflows/release.yml` با push کردن هر تگ `v*` (هم‌نام با نسخهٔ `manifest.json`، مثلاً `v1.1.1`) اجرا می‌شود و سه خروجی را می‌سازد و به همان Release در GitHub پیوست می‌کند:
 
 | Job | Runner | خروجی | توضیح |
 | --- | --- | --- | --- |
@@ -436,7 +436,7 @@ LICENSE-tinytranslate.txt      مجوز Apache 2.0 موتور TinyTranslate (م�
 - **فونت:** [Vazirmatn (وزیرمتن)](https://github.com/rastikerdar/vazirmatn) اثر صابر راستی‌کردار، با مجوز SIL Open Font License 1.1 — متن مجوز در `fonts/OFL.txt`.
 - ساخته‌شده با WebAssembly، بدون سرور و بدون ارسال داده.
 
-نسخه: **1.1.0**
+نسخه: **1.1.1**
 
 <p align="right"><a href="#english">🇬🇧 Continue in English ↓</a></p>
 
@@ -819,7 +819,7 @@ LICENSE-tinytranslate.txt      Apache 2.0 license of the TinyTranslate engine (o
 
 ### 📦 Automated release (GitHub Releases)
 
-The `.github/workflows/release.yml` workflow runs when a `v*` tag matching the manifest version is pushed (e.g. `v1.1.0`) and attaches three builds to that GitHub Release:
+The `.github/workflows/release.yml` workflow runs when a `v*` tag matching the manifest version is pushed (e.g. `v1.1.1`) and attaches three builds to that GitHub Release:
 
 | Job | Runner | Output | Notes |
 | --- | --- | --- | --- |
@@ -851,6 +851,6 @@ Notes:
 - **Font:** [Vazirmatn](https://github.com/rastikerdar/vazirmatn) by Saber Rastikerdar under the SIL Open Font License 1.1 — license text in `fonts/OFL.txt`.
 - Built with WebAssembly — no server, no data collection.
 
-Version: **1.1.0**
+Version: **1.1.1**
 
 <p align="right"><a href="#فارسی">↑ بازگشت به فارسی</a></p>

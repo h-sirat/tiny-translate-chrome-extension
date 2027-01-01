@@ -102,7 +102,8 @@ jobs:
           if-no-files-found: error
 
   safari:
-    runs-on: macos-latest
+    # macos-latest (macOS 26 arm64) repeatedly failed to acquire a runner; macos-15 is a GA arm64 image with Xcode.
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v4

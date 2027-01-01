@@ -218,7 +218,7 @@
       return 'بارگذاری مدل ترجمه ناموفق بود. فایل‌های اکستنشن را بررسی کنید.';
     }
     if (
-      /Cannot access (contents of )?(url|a )|Cannot access a chrome|chrome:\/\/|extensions gallery|cannot be scripted|Missing host permission|must request permission/i.test(
+      /Cannot access (contents of )?(url|a )|Cannot access a chrome|chrome:\/\/|moz-extension:\/\/|about:|extensions gallery|cannot be scripted|Missing host permission|must request permission/i.test(
         raw
       )
     ) {

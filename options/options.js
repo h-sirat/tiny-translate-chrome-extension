@@ -405,11 +405,39 @@
     }
   }
 
-  const SHORTCUTS_URL = 'chrome://extensions/shortcuts';
+  function isFirefoxRuntime() {
+    try {
+      const rt = globalThis.chrome && chrome.runtime;
+      if (!rt) return false;
+      if (typeof rt.getBrowserInfo === 'function') return true;
+      if (typeof rt.getURL === 'function') return String(rt.getURL('')).startsWith('moz-extension://');
+    } catch (err) {
+      /* ignore */
+    }
+    return false;
+  }
+
+  const IS_FIREFOX = isFirefoxRuntime();
+  // Chrome lists shortcuts on chrome://extensions/shortcuts; Firefox has no such
+  // page, so shortcuts are managed in about:addons from the gear (⚙) menu.
+  const SHORTCUTS_URL = IS_FIREFOX ? 'about:addons' : 'chrome://extensions/shortcuts';
+  const SHORTCUTS_FALLBACK_HINT = IS_FIREFOX
+    ? 'این نشانی را در مرورگر باز کنید: about:addons ← منوی چرخ‌دنده ⚙ ← «مدیریت میان‌برها»'
+    : 'این نشانی را در مرورگر باز کنید: ' + SHORTCUTS_URL;
   const SHORTCUT_DEFAULTS = {
     'translate-selection': 'Alt+Shift+Y',
     'read-selection': 'Alt+Shift+R',
   };
+
+  // On Firefox, point the "change shortcuts" button at about:addons instead of
+  // the Chrome-only chrome://extensions/shortcuts page.
+  function applyShortcutUi() {
+    const btn = els.shortcutSettingsBtn;
+    if (!btn || !IS_FIREFOX) return;
+    btn.title = 'نشانی about:addons کپی می‌شود؛ «مدیریت میان‌برها» در منوی چرخ‌دنده (⚙) بالای about:addons است';
+    const url = btn.querySelector('code');
+    if (url) url.textContent = 'about:addons ← ⚙ مدیریت میان‌برها';
+  }
 
   function isMacPlatform() {
     const nav = globalThis.navigator || {};
@@ -444,9 +472,10 @@
     return parts;
   }
 
-  // Render the shortcut Chrome actually assigned to a command (the user may
-  // have changed it on chrome://extensions/shortcuts), or its default when the
-  // commands API is unavailable (e.g. the static preview).
+  // Render the shortcut the browser actually assigned to a command (the user
+  // may have changed it on chrome://extensions/shortcuts in Chrome or in
+  // about:addons in Firefox), or its default when the commands API is
+  // unavailable (e.g. the static preview).
   function renderShortcutBox(box, shortcut) {
     if (!box) return;
     const tokens = shortcutTokens(shortcut);
@@ -498,7 +527,7 @@
       } catch (copyErr) {
         /* ignore */
       }
-      showToast('این نشانی را در مرورگر باز کنید: ' + SHORTCUTS_URL, 4500);
+      showToast(SHORTCUTS_FALLBACK_HINT, 4500);
     }
   }
 
@@ -545,6 +574,7 @@
       shortcutSettingsBtn: $('shortcutSettingsBtn'),
     };
 
+    applyShortcutUi();
     refreshShortcutHint();
     settings = await TT.getSettings();
     applyForm(settings);

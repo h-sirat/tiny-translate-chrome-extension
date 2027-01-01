@@ -302,6 +302,10 @@
     if (v.startsWith('sys:')) return v.length > 4;
     for (const kind of ['ava', 'cilla']) {
       if (!v.startsWith(kind + ':')) continue;
+      // Safari suspends the background page AudioContext (autoplay policy), so
+      // the neural voices cannot play there; treat them as unavailable and fall
+      // back to the system voices.
+      if (TT.isSafari()) return false;
       const set = kind === 'ava' ? TT.AVA_VOICES : TT.CILLA_VOICES;
       const id = v.slice(kind.length + 1);
       return !!(set[id] && (!lang || set[id].lang === lang));
@@ -368,6 +372,7 @@
   // Preload downloaded neural models that the current voice selection uses, so the
   // first read-aloud click is fast. Missing (not downloaded) models are left alone.
   TT.warmNeuralModels = async function (settings) {
+    if (TT.isSafari()) return;
     const s = settings || TT.DEFAULT_SETTINGS;
     const wants = (prefix) =>
       String(s.faVoice || '').startsWith(prefix) || String(s.enVoice || '').startsWith(prefix);
@@ -403,7 +408,7 @@
     addOption(frag, 'auto', 'خودکار (بهترین صدای سیستم)');
 
     const avaVoices = Object.values(TT.AVA_VOICES).filter((v) => v.lang === lang);
-    if (hasAva && avaVoices.length) {
+    if (!TT.isSafari() && hasAva && avaVoices.length) {
       const group = doc.createElement('optgroup');
       group.label = 'مدل tiny-ava v2 (آفلاین)';
       for (const v of avaVoices) addOption(group, 'ava:' + v.id, `${v.label} — ${v.desc}`);
@@ -411,7 +416,7 @@
     }
 
     const cillaVoices = Object.values(TT.CILLA_VOICES).filter((v) => v.lang === lang);
-    if (hasCilla && cillaVoices.length) {
+    if (!TT.isSafari() && hasCilla && cillaVoices.length) {
       const group = doc.createElement('optgroup');
       group.label = 'مدل Cilla Mini (آفلاین)';
       for (const v of cillaVoices) addOption(group, 'cilla:' + v.id, `${v.label} — ${v.desc}`);
@@ -423,7 +428,17 @@
     const sysVoices = TT.listSystemVoices(lang);
     let hasCurrentSys = false;
     if (!sysVoices.length) {
-      addOption(sysGroup, 'sys:none', '— صدای سیستمی برای این زبان پیدا نشد —', true);
+      // Safari does not list the installed Persian voices via getVoices(), yet
+      // reading with "auto" works (Safari picks the system voice for the
+      // utterance language), so don't claim that no voice was found there.
+      addOption(
+        sysGroup,
+        'sys:none',
+        TT.isSafari()
+          ? '— صداهای سیستم در سافاری خودکار انتخاب می‌شوند —'
+          : '— صدای سیستمی برای این زبان پیدا نشد —',
+        true
+      );
     }
     for (const v of sysVoices) {
       const uri = v.voiceURI || v.name;
@@ -801,7 +816,9 @@
       const value = TT.voiceForLang(s, baseLang);
       const parsed = TT.parseVoiceValue(value);
       const voices = parsed.kind === 'ava' ? TT.AVA_VOICES : parsed.kind === 'cilla' ? TT.CILLA_VOICES : null;
-      if (voices && voices[parsed.voice]) {
+      // Safari cannot play the neural audio prepared in the background page, so
+      // always use the system voice there.
+      if (!TT.isSafari() && voices && voices[parsed.voice]) {
         const faSel = TT.parseVoiceValue(s.faVoice);
         const enSel = TT.parseVoiceValue(s.enVoice);
         const pick = (sel) => (sel.kind === parsed.kind && voices[sel.voice] ? sel.voice : '');

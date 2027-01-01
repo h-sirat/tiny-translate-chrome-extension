@@ -225,10 +225,12 @@ node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebu
 **محدودیت‌های نسخهٔ سافاری:**
 
 - فقط macOS؛ نسخهٔ iOS ساخته یا آزمایش نشده است.
+- خوانش عصبی (مدل‌های صوتی tiny-ava v2 و Cilla Mini) در سافاری کار نمی‌کند: سافاری پخش صدا از `AudioContext` صفحهٔ پس‌زمینه را مسدود می‌کند (حتی با کلیک کاربر). در سافاری خوانش فقط با صداهای سیستمی انجام می‌شود و بخش دانلود مدل‌های صوتی در تنظیمات پنهان می‌شود.
+- سافاری صداهای فارسی نصب‌شده (مثل «داریوش») را در `speechSynthesis.getVoices()` نشان نمی‌دهد؛ بنابراین در فهرست صداهای فارسی فقط «خودکار» وجود دارد و سافاری خودش بهترین صدای سیستمی را انتخاب می‌کند و خوانش فارسی درست انجام می‌شود. به همین دلیل راهنمای «صدای داریوش نصب نیست» در سافاری پنهان شده و متن‌های تنظیمات و پاپ‌آپ برای سافاری جداگانه نوشته شده‌اند.
 - صفحهٔ `chrome://extensions/shortcuts` در سافاری وجود ندارد؛ در صفحهٔ تنظیمات، دکمهٔ «تغییر میان‌برها» پنهان می‌شود و یادداشت کوتاهی نمایش داده می‌شود. میان‌برها (`⌥⇧Y` و `⌥⇧R`) در سافاری ۲۶ به بعد از روی manifest ثبت می‌شوند و ممکن است در تنظیمات سافاری قابل ویرایش نباشند.
 - `storage.sync` در سافاری مانند `storage.local` عمل می‌کند و بین دستگاه‌ها همگام نمی‌شود.
 - زیرمنوهای منوی راست‌کلیک در سافاری پشتیبانی نمی‌شوند؛ ممکن است گزینه‌های TinyTranslate در ریشهٔ منوی راست‌کلیک نمایش داده شوند.
-- پخش صدای مدل‌های صوتی عصبی (tiny-ava v2 و Cilla Mini) از طریق `AudioContext` در صفحهٔ پس‌زمینه انجام می‌شود و ممکن است در سافاری تحت تأثیر سیاست پخش خودکار صدا (autoplay) قرار گیرد؛ خوانش با صداهای سیستمی (`speechSynthesis`) در صفحهٔ وب این محدودیت را ندارد.
+- پخش صدای مدل‌های صوتی عصبی (tiny-ava v2 و Cilla Mini) از طریق `AudioContext` در صفحهٔ پس‌زمینه انجام می‌شود و سافاری آن را مسدود می‌کند؛ به همین دلیل خوانش عصبی در سافاری غیرفعال است و فقط صداهای سیستمی (`speechSynthesis`) در دسترس‌اند.
 
 #### امتحان با صفحه‌های آزمایشی
 
@@ -580,10 +582,12 @@ node scripts/build-safari.mjs --build    # + Release build with xcodebuild (ad-h
 **Safari limitations:**
 
 - macOS only; no iOS build has been made or tested.
+- Neural read-aloud (the tiny-ava v2 and Cilla Mini voice models) does not work in Safari: Safari keeps the background page `AudioContext` suspended even after a user click. In Safari, read-aloud uses system voices only and the voice-model download boxes are hidden in Options.
+- Safari does not list the installed Persian voices (such as Dariush) in `speechSynthesis.getVoices()`, so the voice list only offers “auto” for Persian; Safari picks the best system voice automatically and Persian read-aloud works. The “Dariush is not installed” tip is therefore hidden in Safari, and the Options/Popup notes are Safari-specific.
 - Safari has no `chrome://extensions/shortcuts` page; the Options page hides the “change shortcuts” button and shows a short note instead. The `⌥⇧Y` / `⌥⇧R` commands come from the manifest `commands` key, which Safari supports from version 26, and may not be editable in Safari's settings.
 - `storage.sync` behaves like `storage.local` in Safari and does not sync between devices.
 - Safari does not support context-menu submenus; the TinyTranslate items may appear at the top level of the right-click menu.
-- Neural voices (tiny-ava v2 and Cilla Mini) play through an `AudioContext` in the background page and may be affected by Safari's autoplay policy; reading with system voices (`speechSynthesis`) in the page is unaffected.
+- Neural voices (tiny-ava v2 and Cilla Mini) play through an `AudioContext` in the background page, which Safari suspends; neural read-aloud is therefore disabled in Safari and only system voices (`speechSynthesis`) are available.
 
 #### Try the bundled test pages
 

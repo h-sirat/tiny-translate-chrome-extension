@@ -7,15 +7,16 @@
  *      (written as dist/safari/manifest.json),
  *   2. with --convert, runs `xcrun safari-web-extension-converter` to create a
  *      macOS-only Xcode project under build/safari-xcode/,
- *   3. with --build (implies --convert), runs `xcodebuild` with code signing
- *      disabled to verify that the generated project compiles.
+ *   3. with --build (implies --convert), runs `xcodebuild` and ad-hoc signs the
+ *      result ("Sign to Run Locally", so App Sandbox entitlements are applied
+ *      and Safari/pkd registers the extension).
  *
  * Nothing generated here is committed: dist/ and build/ are gitignored.
  *
  * Usage:
  *   node scripts/build-safari.mjs                 # assemble dist/safari only
  *   node scripts/build-safari.mjs --convert       # + generate Xcode project
- *   node scripts/build-safari.mjs --build         # + xcodebuild (Release, unsigned)
+ *   node scripts/build-safari.mjs --build         # + xcodebuild (Release, ad-hoc signed)
  *   node scripts/build-safari.mjs --clean --build # fresh build
  *
  * Options:
@@ -286,23 +287,24 @@ function build(opts, project) {
   const schemes = listSchemes(project);
   if (!schemes.length) fail('The generated Xcode project has no schemes');
   const scheme = schemes.includes(opts.appName) ? opts.appName : schemes[0];
-  log(`xcodebuild scheme "${scheme}" (available: ${schemes.join(', ')}), configuration ${opts.configuration}, signing disabled`);
+  log(`xcodebuild scheme "${scheme}" (available: ${schemes.join(', ')}), configuration ${opts.configuration}, ad-hoc signing`);
   const res = run('xcodebuild', [
     '-project', project,
     '-scheme', scheme,
     '-configuration', opts.configuration,
     '-destination', 'platform=macOS',
     '-derivedDataPath', opts.derivedData,
-    'CODE_SIGNING_ALLOWED=NO',
-    'CODE_SIGNING_REQUIRED=NO',
-    'CODE_SIGN_IDENTITY=',
+    'CODE_SIGN_STYLE=Manual',
+    'CODE_SIGN_IDENTITY=-',
+    'CODE_SIGNING_ALLOWED=YES',
+    'CODE_SIGNING_REQUIRED=YES',
     'build',
   ]);
   if (res.error) fail(`Cannot run xcodebuild: ${res.error.message}`);
   if (res.status !== 0) fail(`xcodebuild failed with code ${res.status}`);
   const app = path.join(opts.derivedData, 'Build', 'Products', `${opts.configuration}`, `${opts.appName}.app`);
   log(`Build succeeded: ${path.relative(ROOT, app)}`);
-  log('The app is unsigned. To try it locally: open it once, then choose Safari › Develop › Allow Unsigned Extensions (newer builds: Safari › Settings › Developer) and enable TinyTranslate in Safari › Settings › Extensions.');
+  log('The app is ad-hoc signed ("Sign to Run Locally") and keeps its App Sandbox entitlements, which Safari/pkd needs to register the extension. To try it locally: open it once, then choose Safari › Develop › Allow Unsigned Extensions (newer builds: Safari › Settings › Developer) and enable TinyTranslate in Safari › Settings › Extensions.');
 }
 
 function main() {

@@ -209,10 +209,10 @@
 ```bash
 node scripts/build-safari.mjs            # فقط ساخت dist/safari از manifest.safari.json
 node scripts/build-safari.mjs --convert  # + ساخت پروژهٔ Xcode در build/safari-xcode/
-node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebuild (بدون امضای کد)
+node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebuild (امضای ad-hoc)
 ```
 
-خروجی `--build` برنامه‌ای بدون امضا در `build/safari-derived/Build/Products/Release/TinyTranslate.app` است. پوشه‌های `dist/` و `build/` در git نادیده گرفته می‌شوند.
+خروجی `--build` برنامه‌ای با امضای ad-hoc («Sign to Run Locally») در `build/safari-derived/Build/Products/Release/TinyTranslate.app` است؛ چون entitlementهای App Sandbox حفظ می‌شوند، Safari افزونه را می‌شناسد. پوشه‌های `dist/` و `build/` در git نادیده گرفته می‌شوند.
 
 **اجرای آزمایشی روی مک:**
 
@@ -220,7 +220,7 @@ node scripts/build-safari.mjs --build    # + کامپایل Release با xcodebu
 2. در سافاری منوی **Develop** را نمایش دهید (Safari › Settings › Advanced) و **Develop › Allow Unsigned Extensions** را انتخاب کنید (در نسخه‌های جدید: Safari › Settings › Developer). این اجازه پس از هر بار اجرای مجدد سافاری باید دوباره داده شود.
 3. در Safari › Settings › Extensions گزینهٔ **TinyTranslate** را فعال کنید و در بخش دسترسی وب‌سایت‌ها اجازهٔ دسترسی به همهٔ سایت‌ها (یا سایت‌های موردنظر) را بدهید.
 
-**توزیع:** انتشار عمومی (بیرون از حالت توسعه) نیاز به امضا، notarization و توزیع از App Store یا Developer ID دارد که مستلزم عضویت در **Apple Developer Program** است؛ خروجی بدون امضای این اسکریپت فقط برای آزمایش محلی است.
+**توزیع:** انتشار عمومی (بیرون از حالت توسعه) نیاز به امضا، notarization و توزیع از App Store یا Developer ID دارد که مستلزم عضویت در **Apple Developer Program** است؛ خروجی با امضای ad-hoc این اسکریپت فقط برای آزمایش محلی است.
 
 **محدودیت‌های نسخهٔ سافاری:**
 
@@ -564,10 +564,10 @@ The Safari build targets **macOS only** (iOS is not supported). It uses the same
 ```bash
 node scripts/build-safari.mjs            # assemble dist/safari from manifest.safari.json only
 node scripts/build-safari.mjs --convert  # + generate the Xcode project in build/safari-xcode/
-node scripts/build-safari.mjs --build    # + Release build with xcodebuild (code signing disabled)
+node scripts/build-safari.mjs --build    # + Release build with xcodebuild (ad-hoc signed)
 ```
 
-`--build` produces an unsigned app at `build/safari-derived/Build/Products/Release/TinyTranslate.app`. `dist/` and `build/` are gitignored.
+`--build` produces an ad-hoc signed (“Sign to Run Locally”) app at `build/safari-derived/Build/Products/Release/TinyTranslate.app`; because the App Sandbox entitlements are preserved, Safari/pkd registers the extension. `dist/` and `build/` are gitignored.
 
 **Try it locally on a Mac:**
 
@@ -575,7 +575,7 @@ node scripts/build-safari.mjs --build    # + Release build with xcodebuild (code
 2. Show the **Develop** menu in Safari (Safari › Settings › Advanced) and choose **Develop › Allow Unsigned Extensions** (newer builds: Safari › Settings › Developer). This permission must be granted again after each Safari relaunch.
 3. Enable **TinyTranslate** in Safari › Settings › Extensions and allow website access (all sites or chosen sites).
 
-**Distribution:** shipping outside development mode requires code signing, notarization and App Store or Developer ID distribution, which needs an **Apple Developer Program** membership. The unsigned output of this script is for local testing only.
+**Distribution:** shipping outside development mode requires code signing, notarization and App Store or Developer ID distribution, which needs an **Apple Developer Program** membership. The ad-hoc signed output of this script is for local testing only.
 
 **Safari limitations:**
 
